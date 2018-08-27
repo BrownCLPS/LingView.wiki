@@ -17,17 +17,17 @@ For ELAN, the program automatically generates .eaf files. Simply copy these file
 
 Place any corresponding media files (WAV, MP3, or MP4) into the data/media_files directory. 
 
-## The batch script
+## The rebuild script
 Once the ELAN, FLEx, and media files are in place, run the following command as described in the "Terminal" section. 
 
-    ```node preprocessing/batch.js```
+    ```node preprocessing/rebuild.js```
 
-This will run both ELAN and FLEx preprocessing scripts on every available file. For ELAN files, the script will attempt to find matching audio or video files. Importantly, this script is also responsible for rebuilding the site index. Therefore, we recommend running the batch script after deleting or editing any files.
+This will run both ELAN and FLEx preprocessing scripts on every available file. For ELAN files, the script will attempt to find matching audio or video files. Importantly, this script is also responsible for rebuilding the site index. Therefore, we recommend running the rebuild script after deleting or editing any files.
 
 After this process, when you open the index.html file with your browser, you will see your ELAN and FLEx files included in the index. You may repeat this process whenever you wish to add additional ELAN, FLEx, or media files. 
 
 # Editing files
-To update files, make the desired changes using ELAN, FLEx, or your favorite media editor, save the result to the corresponding data/elan_files or data/flex_files directory, and then run the batch script as described in the "Adding Files" section.
+To update files, make the desired changes using ELAN, FLEx, or your favorite media editor, save the result to the corresponding data/elan_files or data/flex_files directory, and then run the rebuild script as described in the "Adding Files" section.
 
 # Editing metadata
 The website can show metadata for each story, including title, author, description, and other fields. This data, which is displayed on the story index and on the individual story pages, can be added or changed using the edit.js script. To use this script, first open index.html in your browser, navigate to the story you want to edit, and locate the unique ID associated with that story. This is a 36-character string found at the end of the story URL. For example:
@@ -36,16 +36,16 @@ With this unique ID copied to your clipboard, return to your terminal and type t
 
     ```node preprocessing/edit.js unique_id```
 
-where "unique_id" is replaced with the 36-character string described above. This script will offer a number of prompts, allowing you to edit the story title, description, etc. Repeat this process with any other stories whose metadata you wish to edit. After making these changes, run the batch script again so that they will appear on the LingView site. 
+where "unique_id" is replaced with the 36-character string described above. This script will offer a number of prompts, allowing you to edit the story title, description, etc. Repeat this process with any other stories whose metadata you wish to edit. After making these changes, run the rebuild script again so that they will appear on the LingView site. 
 
 # Removing files
 To remove an ELAN or FLEx file, first locate its unique ID as described in the "Editing Metadata" section. With this unique ID copied to your clipboard, return to your terminal and type the following command from the root project directory:
 
     ```node preprocessing/delete.js unique_id```
 
-where \verb|unique_id| is replaced with the 36-character ID. If the file has associated media, you will be prompted to delete or retain the associated media files. Repeat this process for any other stories you wish to delete. Finally, run the batch script as described above so that your changes will appear in the index.
+where \verb|unique_id| is replaced with the 36-character ID. If the file has associated media, you will be prompted to delete or retain the associated media files. Repeat this process for any other stories you wish to delete. Finally, run the rebuild script as described above so that your changes will appear in the index.
 
-To remove a media file from the LingView site while leaving its ELAN file in place, delete the media file from the data/media_files directory and then run the the batch script for the changes to appear on the site. 
+To remove a media file from the LingView site while leaving its ELAN file in place, delete the media file from the data/media_files directory and then run the the rebuild script for the changes to appear on the site. 
 
 # The terminal
 The text commands in this section must be run from a _terminal_, a text-based interface, which comes preinstalled on all Mac, Windows, and Linux computers. On Mac, the Terminal app can be found using Spotlight search. On Windows, the relevant app is called Windows PowerShell (_not_ Windows PowerShell ISE) and it can be found by tapping the Windows key to bring up the start menu, and then searching for the app's name. After opening the terminal, navigate to the root LingView directory using the cd command. For example, if you saved the LingView directory on your Desktop with the name "LingView":
