@@ -26,7 +26,10 @@ This will run both ELAN and FLEx preprocessing scripts on every available file. 
 
 After this process, when you open the index.html file with your browser, you will see your ELAN and FLEx files included in the index. You may repeat this process whenever you wish to add additional ELAN, FLEx, or media files. 
 
-# Editing files
+# Editing
+Use the appropriate workflow for the type of data you want to change. 
+
+## Editing files
 To update files, make the desired changes using ELAN, FLEx, or your favorite audio/video editor, save the result to the corresponding data/elan_files, data/flex_files, or data/media_files directory, and then run the rebuild script as described in the "Adding Files" section.
 
 ## Editing metadata
