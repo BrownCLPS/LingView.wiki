@@ -25,7 +25,8 @@ If you input these pieces of information into FLEx, they will be automatically d
 
 ## From the `edit.js` script
 To add or edit any of the following metadata, run `node preprocess/edit.js unique_id` (where unique_id is replaced with a particular document's unique id) from the terminal, while in the LingView project's root directory, and follow the prompts. 
-- The filenames of the **audio** and/or **video**, if any. Right now this is only for ELAN files which *already* have some kind of working audio/video within LingView, unfortunately. We'll fix this in the next month or two. 
+- The filename of the **audio**, if any. 
+- The filename of the **video**, if any. 
 - The **title**.
 - A **description**, where you can add a summary and/or anything that doesn't fit neatly within the other metadata fields. If you choose to edit the description, you'll be redirected to your default text editor. Unfortunately, it's common for the default to be an editor with a very steep learning curve, like Vim. If this happens to you, do an internet search (e.g. "how do I quit vim") to learn the commands you need. 
 - The **genre**, which may be "Fiction", "Nonfiction", or unspecified. To add your own genres, you may edit the edit.js file. 
