@@ -20,7 +20,7 @@ Place any corresponding media files (WAV, MP3, or MP4) into the data/media_files
 ## The rebuild script
 Once the ELAN, FLEx, and media files are in place, run the following command as described in the "Terminal" section. 
 
-    ```node preprocessing/rebuild.js```
+    node preprocessing/rebuild.js
 
 This will run both ELAN and FLEx preprocessing scripts on every available file. For ELAN files, the script will attempt to find matching audio or video files. Importantly, this script is also responsible for rebuilding the site index. Therefore, we recommend running the rebuild script after deleting or editing any files.
 
