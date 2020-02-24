@@ -3,9 +3,10 @@ Welcome to the LingView wiki! Here you can find how-to guides, troubleshooting h
 # Table of Contents
 ## How do I...
 [Install and use LingView on my computer](https://github.com/BrownCLPS/LingView/wiki/Workflow)
+[Add a document's metadata (speakers, date, etc.) for display in LingView](https://github.com/BrownCLPS/LingView/wiki/Metadata)
 
 ## Help, it's not working!
 [When I open LingView in Safari, only the title bar shows up](https://github.com/BrownCLPS/LingView/wiki/Fix-Safari-preferences)
 
 ## Other Stuff
-
+[List of metadata supported by LingView](https://github.com/BrownCLPS/LingView/wiki/Metadata)
