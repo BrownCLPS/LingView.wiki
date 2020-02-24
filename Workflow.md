@@ -49,7 +49,7 @@ To remove an ELAN or FLEx file, first locate its unique ID as described in the "
 
     node preprocessing/delete.js unique_id
 
-where \verb|unique_id| is replaced with the 36-character ID. If the file has associated media, you will be prompted to delete or retain the associated media files. Repeat this process for any other stories you wish to delete. Finally, run the rebuild script as described above so that your changes will appear in the index.
+where `unique_id` is replaced with the 36-character ID. If the file has associated media, you will be prompted to delete or retain the associated media files. Repeat this process for any other stories you wish to delete. Finally, run the rebuild script as described above so that your changes will appear in the index.
 
 To remove a media file from the LingView site while leaving its ELAN file in place, delete the media file from the data/media_files directory and then run the the rebuild script for the changes to appear on the site. 
 
