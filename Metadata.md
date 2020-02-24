@@ -30,6 +30,6 @@ To add or edit any of the following metadata, run `node preprocess/edit.js uniqu
 - A **description**, where you can add a summary and/or anything that doesn't fit neatly within the other metadata fields. If you choose to edit the description, you'll be redirected to your default text editor. Unfortunately, it's common for the default to be an editor with a very steep learning curve, like Vim. If this happens to you, do an internet search (e.g. "how do I quit vim") to learn the commands you need. 
 - The **genre**, which may be "Fiction", "Nonfiction", or unspecified. To add your own genres, you may edit the edit.js file. 
 - The **author**.
-- The **glosser* who provided a linguistic analysis.
+- The **glosser** who provided a linguistic analysis.
 - The **date of creation**. For example, the date an interview was recorded, or the date a story was written. 
 - The **source**. For example, the fieldwork trip on which an interview was conducted, or the volume in which a story was published. 
