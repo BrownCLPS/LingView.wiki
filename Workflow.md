@@ -33,8 +33,8 @@ Use the appropriate workflow for the type of data you want to change.
 To update files, make the desired changes using ELAN, FLEx, or your favorite audio/video editor, save the result to the corresponding data/elan_files, data/flex_files, or data/media_files directory, and then run the rebuild script as described in the "Adding Files" section.
 
 ## Editing metadata
-The website can show metadata for each story, including title, author, description, and other fields; the full list is [here](https://github.com/BrownCLPS/LingView/wiki/Metadata). This data, which is displayed on the story index and on the individual story pages, can be added or changed using the edit.js script. To use this script, first open index.html in your browser, navigate to the story you want to edit, and locate the unique ID associated with that story. This is a 36-character string found at the end of the story URL. For example:
-https://brownclps.github.io/LingView/\#/story/\fbox{97b8ab3b-d2a5-428a-aa68-0aa304ba1c44
+The website can show metadata for each story, including title, author, description, and other fields; the full list is [here](https://github.com/BrownCLPS/LingView/wiki/Metadata). This data, which is displayed on the story index and on the individual story pages, can be added or changed using the edit.js script. To use this script, first open index.html in your browser, navigate to the story you want to edit, and locate the unique ID associated with that story. This is a 36-character string found at the end of the story URL. For example, if the url is
+https://brownclps.github.io/LingView/\#/story/97b8ab3b-d2a5-428a-aa68-0aa304ba1c44, the unique ID is 97b8ab3b-d2a5-428a-aa68-0aa304ba1c44.
 With this unique ID copied to your clipboard, return to your terminal and type the following command:
 
     node preprocessing/edit.js unique_id
