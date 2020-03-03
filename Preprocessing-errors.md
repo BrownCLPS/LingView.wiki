@@ -18,13 +18,15 @@ If you don't want to give LingView an audio or video file right now, you can saf
 ## TypeError: Cannot read property of undefined
 While running any of the preprocessing scripts, you might see output like the following: 
 
-```events.js:160
+```
+events.js:160
       throw er; // Unhandled 'error' event
       ^
 TypeError: Cannot read property 'Symbol(Symbol.iterator)' of undefined
     at getParagraphSentences (C:\Users\Kalinda\Desktop\GitHub\LingView\preprocessing\flex_utils.js:21:31)
     at Object.getDocumentFirstWord (C:\Users\Kalinda\Desktop\GitHub\LingView\preprocessing\flex_utils.js:5:25)
-    at preprocessText (C:\Users\Kalinda\Desktop\GitHub\LingView\preprocessing\preprocess_flex.js:303:50)```
+    at preprocessText (C:\Users\Kalinda\Desktop\GitHub\LingView\preprocessing\preprocess_flex.js:303:50)
+```
 
 and so on. 
 This error occurs when...
