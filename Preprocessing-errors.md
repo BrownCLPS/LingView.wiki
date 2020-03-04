@@ -13,6 +13,13 @@ If you'd rather not use a matching file name, or if you want to use a different 
 
 If you don't want to give LingView an audio or video file right now, you can ignore the error and everything else will still work. 
 
+## Errors with third-party software ("dependencies")
+LingView depends on several publicly available software packages (called "dependencies") to complete certain tasks. When running a LingView script for the first time, you might see an error message that one of these dependencies is "undefined" or couldn't be found. This indicates that the installation of LingView on your computer was incomplete or incorrect. 
+
+As of this writing, LingView's dependencies are `fs`, `util`, `xml2js`, `prompt`, `inquirer`, and `tabletojson`. 
+
+To fix this, download Node and NPM (if you haven't already), then run `npm install`, following the [setup instructions](https://github.com/BrownCLPS/LingView/wiki/Workflow). 
+
 ## TypeError: Cannot read property of undefined
 While running any of the preprocessing scripts, you might see output like the following: 
 
@@ -26,7 +33,7 @@ TypeError: Cannot read property 'Symbol(Symbol.iterator)' of undefined
     at preprocessText (C:\Users\Kalinda\Desktop\LingView\preprocessing\preprocess_flex.js:303:50)
     ...
 ```
-or more generally, any error message that says `TypeError` and `undefined`.
+or more generally, any error message that says `TypeError` and `undefined`, and which doesn't mention any of LingView's dependencies (see previous section).
 
 This error indicates an unsupported data format. For example, the only supported format for FLEx files is Verifiable Generic XML. If you export your FLEx file using another format, such as Flextext or Microsoft Word XML, you  will encounter this error when you run the `preprocessing/rebuild.js` script. 
 
@@ -45,4 +52,4 @@ If all else fails ("deep clean" method):
 4. Add back your FLEx and ELAN files one at a time, re-running `preprocessing/rebuild.js` and then the error-causing script after each one. When you add an ELAN file, add its .pfsx file at the same time, if there is one. 
 5. When the error comes back, stop and examine the file you just added. If it's an ELAN file: Open it in ELAN. If you can successfully open, view, and edit it, then your file is fine and this is a bug in LingView; otherwise, your file got corrupted somehow and you will need to re-create or fix it. If it's a FLEx file: re-export it from FLEx, making sure to choose the "Verifiable Generic XML" format. If this doesn't resolve the error, your file is fine and this is a bug in LingView. 
 6. If you uncovered a LingView bug in the previous step, please email kalinda.pride@gmail.com to report it. Include the error message and, if possible, the file that caused the error. 
-7. After resolving the error, you'll need to delete the sample files `103.xml` and `20170804_kuke_chiste_FACQ.eaf` using the `preprocessing/delete.js` script, and you'll also need to re-add any metadata (genre, date, etc.) that you previously added through LingView. 
+7. After resolving the error, you'll need to delete the sample files `103.xml` and `20170804_kuke_chiste_FACQ.eaf` using the `preprocessing/delete.js` script, and you'll also need to re-add any metadata (date, genre, etc.) that you previously added through LingView. 
