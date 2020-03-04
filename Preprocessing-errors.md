@@ -13,7 +13,7 @@ To fix this, put the .mp3 or .mp4 file in the media_files directory and rename i
 
 If you'd rather not use a matching file name, or if you want to use a different file type such as .wav, there are two other ways to fix the error. In either case, start by putting your audio or video file in the media_files directory. Then option 1 is to open the ELAN file, choose Edit and then Linked Files from the menu, and locate the file you just placed in the media_files directory. Option 2 is to use the edit.js script, which will prompt you for the name of your audio or video file. Finally, after either option, run the `preprocessing/rebuild.js` script again. 
 
-If you don't want to give LingView an audio or video file right now, you can safely ignore the error. 
+If you don't want to give LingView an audio or video file right now, you can ignore the error and everything else will still work. 
 
 ## TypeError: Cannot read property of undefined
 While running any of the preprocessing scripts, you might see output like the following: 
@@ -23,10 +23,20 @@ events.js:160
       throw er; // Unhandled 'error' event
       ^
 TypeError: Cannot read property 'Symbol(Symbol.iterator)' of undefined
-    at getParagraphSentences (C:\Users\Kalinda\Desktop\GitHub\LingView\preprocessing\flex_utils.js:21:31)
-    at Object.getDocumentFirstWord (C:\Users\Kalinda\Desktop\GitHub\LingView\preprocessing\flex_utils.js:5:25)
-    at preprocessText (C:\Users\Kalinda\Desktop\GitHub\LingView\preprocessing\preprocess_flex.js:303:50)
+    at getParagraphSentences (C:\Users\Kalinda\Desktop\LingView\preprocessing\flex_utils.js:21:31)
+    at Object.getDocumentFirstWord (C:\Users\Kalinda\Desktop\LingView\preprocessing\flex_utils.js:5:25)
+    at preprocessText (C:\Users\Kalinda\Desktop\LingView\preprocessing\preprocess_flex.js:303:50)
+    ...
 ```
+or more generally, any error message that says `TypeError` and `undefined`.
 
-and so on. 
-This error occurs when...
+This error indicates an unsupported data format. For example, the only supported format for FLEx files is Verifiable Generic XML. If you export your FLEx file using another format, such as Flextext or Microsoft Word XML, you  will encounter this error when you run the `preprocessing/rebuild.js` script. 
+
+This error might also be caused by a bug in LingView. We've tested LingView on a variety of FLEx and ELAN files, but it's always possible that we missed something. For example, we didn't do extensive testing for part-of-speech tags or other closed-class annotations, so LingView might error when processing some FLEx or ELAN files that include them. If you
+
+Troubleshooting tips:
+- Use the error message to identify which file type is causing the error. In this example, the first file is `preprocessing\flex_utils.js`, indicating a problem with FLEx rather than ELAN. The function names at the beginning of each line (`getParagraphSentences`, `Object.getDocumentFirstWord`, etc.) might also mention either FLEx or ELAN. 
+- If the error occurred while running the `preprocessing/rebuild.js` script, note that the problem might be with *any* of the files being processed, not necessarily the first or last filename that was printed out. 
+- Check for incorrect file extensions. The `data/elan_files` directory should contain only `.eaf` and `.pfsx` files, and the `data/flex_files` directory should contain only `.xml` files. Remove any files with incorrect file extensions, or replace them with the correct data type by re-exporting from FLEx. Then run the script again to see if that fixed the problem. 
+- You may need to remove or replace files that have the correct file extension, but which use the wrong format internally, such as FLEx files that were exported using the Microsoft Word XML format.
+- If all else fails: Back up your `data` directory to avoid losing work, then empty out your `data/flex_files` and `data/elan_files`, and replace your `data/index.json` and `data/database.json` with the ones from this GitHub repository. Add back your FLEx and ELAN files one at a time, re-running the preprocessing script after each one, to find out which of your files causes this error. ...
