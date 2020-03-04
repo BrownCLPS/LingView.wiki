@@ -1,6 +1,4 @@
-# Preprocessing errors
-
-This page is a guide to some of the errors you might see in the terminal when you run the preprocessing scripts, and what you can do about them. 
+This page is a guide to some of the errors you might see in the terminal when you run the preprocessing scripts, and what you can do about them. If you're unable to resolve the error after following these steps, contact kalinda.pride@gmail.com for help, and include the error message in your email. 
 
 ## ERROR: no linked audio or video
 When running `preprocessing/rebuild.js`, you might see output like the following: 
@@ -32,11 +30,19 @@ or more generally, any error message that says `TypeError` and `undefined`.
 
 This error indicates an unsupported data format. For example, the only supported format for FLEx files is Verifiable Generic XML. If you export your FLEx file using another format, such as Flextext or Microsoft Word XML, you  will encounter this error when you run the `preprocessing/rebuild.js` script. 
 
-This error might also be caused by a bug in LingView. We've tested LingView on a variety of FLEx and ELAN files, but it's always possible that we missed something. For example, we didn't do extensive testing for part-of-speech tags or other closed-class annotations, so LingView might error when processing some FLEx or ELAN files that include them. If you
+This error might also be caused by a bug in LingView. We've tested LingView on a variety of FLEx and ELAN files, but it's always possible that we missed something. For example, we didn't do extensive testing for part-of-speech tags or other closed-class annotations, so LingView might error when processing some FLEx or ELAN files that include them. 
 
-Troubleshooting tips:
+First steps:
 - Use the error message to identify which file type is causing the error. In this example, the first file is `preprocessing\flex_utils.js`, indicating a problem with FLEx rather than ELAN. The function names at the beginning of each line (`getParagraphSentences`, `Object.getDocumentFirstWord`, etc.) might also mention either FLEx or ELAN. 
 - If the error occurred while running the `preprocessing/rebuild.js` script, note that the problem might be with *any* of the files being processed, not necessarily the first or last filename that was printed out. 
 - Check for incorrect file extensions. The `data/elan_files` directory should contain only `.eaf` and `.pfsx` files, and the `data/flex_files` directory should contain only `.xml` files. Remove any files with incorrect file extensions, or replace them with the correct data type by re-exporting from FLEx. Then run the script again to see if that fixed the problem. 
 - You may need to remove or replace files that have the correct file extension, but which use the wrong format internally, such as FLEx files that were exported using the Microsoft Word XML format.
-- If all else fails: Back up your `data` directory to avoid losing work, then empty out your `data/flex_files` and `data/elan_files`, and replace your `data/index.json` and `data/database.json` with the ones from this GitHub repository. Add back your FLEx and ELAN files one at a time, re-running the preprocessing script after each one, to find out which of your files causes this error. ...
+
+If all else fails ("deep clean" method):
+1. Copy your `data` directory elsewhere, to avoid losing anything.
+2. Empty out your `data/flex_files` and `data/elan_files`, and replace your `data/index.json` and `data/database.json` with the ones from this GitHub repository. 
+3. Run the same preprocessing script that triggered the error. If you get an error this time, then the problem is something else, not one of your FLEx or ELAN files. Please email kalinda.pride@gmail.com for help, and include the error message in your email. 
+4. Add back your FLEx and ELAN files one at a time, re-running the preprocessing script after each one. When you add an ELAN file, add its .pfsx file at the same time, if there is one. 
+5. When the error comes back, stop and examine the file you just added. If it's an ELAN file: Open it in ELAN. If you can successfully open, view, and edit it, then your file is fine and this is a bug in LingView; otherwise, your file got corrupted somehow and you will need to re-create or fix it. If it's a FLEx file: re-export it from FLEx, making sure to choose the "Verifiable Generic XML" format. If this doesn't resolve the error, your file is fine and this is a bug in LingView. 
+6. If you uncovered a LingView bug in the previous step, please email kalinda.pride@gmail.com to report it. Include the error message and, if possible, the file that caused the error. 
+7. After resolving the error, you'll need to delete the sample files `103.xml` and `20170804_kuke_chiste_FACQ.eaf` using the `preprocessing/delete.js` script, and you'll also need to re-add any metadata that you added by hand. 
