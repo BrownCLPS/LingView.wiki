@@ -3,7 +3,9 @@ This page is a guide to some of the errors you might see in the terminal when yo
 ## ERROR: no linked audio or video
 When running `preprocessing/rebuild.js`, you might see output like the following: 
 
-`❌  ERROR: kuke_chiste.eaf has no linked audio or video in the media_files directory. It will be processed as an untimed file and no audio, video, or time alignment will be displayed on the site.`
+`🚨  WARN: kuke_chiste.eaf is missing correctly linked audio. Attemping to find link...
+❌  ERROR: Cannot find matching audio for kuke_chiste.eaf.
+❌  ERROR: kuke_chiste.eaf has no linked audio or video in the media_files directory. It will be processed as an untimed file and no audio, video, or time alignment will be displayed on the site.`
 
 This means that LingView thinks there ought to be an audio or video file for the `kuke_chiste.eaf` file, but it wasn't able to find one. 
 
@@ -19,6 +21,23 @@ LingView depends on several publicly available software packages (called "depend
 As of this writing, LingView's dependencies are `fs`, `util`, `xml2js`, `prompt`, `inquirer`, and `tabletojson`. 
 
 To fix this, download Node and NPM (if you haven't already), then run `npm install`, following the [setup instructions](https://github.com/BrownCLPS/LingView/wiki/Workflow). 
+
+## SyntaxError: Unexpected number or token in JSON
+When running the `preprocessing/rebuild.js` script, you might see output like the following: 
+```
+Building database...
+undefined:87
+}rt_time_ms": 0,
+ ^
+SyntaxError: Unexpected token r in JSON at position 1772
+    at Object.parse (native)
+    at Object.build (C:\Users\Kalinda\Desktop\GitHub\LingView\preprocessing\build_database.js:12:29)
+    at whenDone (C:\Users\Kalinda\Desktop\GitHub\LingView\preprocessing\rebuild.js:20:8)
+    ...
+```
+This error is rare and happens more or less at random. The current theory is that it happens when LingView tries to access the same file from two different places at once, resulting in a garbled JSON file. 
+
+To fix it, simply run the `preprocessing/rebuild.js` script again. 
 
 ## TypeError: Cannot read property of undefined
 While running any of the preprocessing scripts, you might see output like the following: 
