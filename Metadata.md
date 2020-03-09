@@ -34,3 +34,4 @@ To add or edit any of the following metadata, run `node preprocess/edit.js uniqu
 - The **glosser** who provided a linguistic analysis.
 - The **date of creation**. For example, the date an interview was recorded, or the date a story was written. 
 - The **source**. For example, the fieldwork trip on which an interview was conducted, or the volume in which a story was published. 
+- For source files that include timing information (ELAN files and some .flextext files), LingView can also use info about **associated media** (audio or video) to help it know which files to display. 
