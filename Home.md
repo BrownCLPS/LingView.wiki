@@ -7,7 +7,7 @@ Welcome to the LingView wiki! Here you can find how-to guides, troubleshooting h
 - [Update LingView to get the latest bug fixes and features](https://github.com/BrownCLPS/LingView/wiki/Update-LingView)
 
 ## Help, it's not working!
-- [When I open LingView in Safari, only the title bar shows up](https://github.com/BrownCLPS/LingView/wiki/Fix-Safari-preferences)
+- [When I open my local copy of LingView, only the title bar shows up](https://github.com/BrownCLPS/LingView/wiki/Fix-browser-preferences)
 - [I received an error message when running one of LingView's scripts](https://github.com/BrownCLPS/LingView/wiki/Preprocessing-errors)
 
 ## Other Stuff
