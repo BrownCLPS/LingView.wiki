@@ -1,4 +1,4 @@
-Occasionally, updates to the LingView program are published to GitHub. If you're downloading LingView for the first time, you automatically get the latest version. If you're already using LingView, here's how to update to the latest version: 
+Occasionally, updates to the LingView software are published to GitHub. If you're downloading LingView for the first time, you automatically get the latest version. If you're already using LingView, here's how to update to the latest version: 
 1. Save a copy of your `data` directory, to avoid losing your data.
 2. Delete your `LingView` directory. 
 3. Download LingView as a .zip file, using the green button on main LingView page on GitHub.
