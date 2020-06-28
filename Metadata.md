@@ -1,6 +1,6 @@
 # What metadata does LingView display?
 
-On this page, "metadata" refers to information about an ELAN or FLEx document other than the transcription and annotations themselves. 
+The website can show metadata for each story, including title, author, description, and other fields. On this page, "metadata" refers to all that information about an ELAN or FLEx document other than the transcription and annotations themselves. 
 
 Want more metadata than what's listed here? Contact [kalinda.pride@gmail.com](mailto:kalinda.pride@gmail.com) to request it as a feature. 
 
@@ -24,14 +24,7 @@ If you input these pieces of information into FLEx, they will be automatically d
 - The **URI** of this FLEx file, for example "1ed3d641-acd9-4466-811d-17c8ed59844c", becomes its unique ID within LingView. 
 
 ## From the `edit.js` script
-To add or edit any of the following metadata, run `node preprocess/edit.js unique_id` (where unique_id is replaced with a particular document's unique id) from the terminal, while in the LingView project's root directory, and follow the prompts. 
-- The filename of the **audio**, if any. Right now this option is only available for ELAN files, not FLEx. 
-- The filename of the **video**, if any. Right now this option is only available for ELAN files, not FLEx. 
-- The **title**.
-- A **description**, where you can add a summary and/or anything that doesn't fit neatly within the other metadata fields. If you choose to edit the description, you'll be redirected to your default text editor. Unfortunately, it's common for the default to be an editor with a very steep learning curve, like Vim. If this happens to you, do an internet search (e.g. "how do I quit vim") to learn the commands you need. 
-- The **genre**, which may be "Fiction", "Nonfiction", or unspecified. To add your own genres, you may edit the edit.js file. 
-- The **author**.
-- The **glosser** who provided a linguistic analysis.
-- The **date of creation**. For example, the date an interview was recorded, or the date a story was written. 
-- The **source**. For example, the fieldwork trip on which an interview was conducted, or the volume in which a story was published. 
-- For source files that include timing information (ELAN files and some .flextext files), LingView can also use info about **associated media** (audio or video) to help it know which files to display. 
+
+Metadata can be added or changed using the `edit.js` script. To use this script, first open `index.html` in your browser, navigate to the story you want to edit, and locate the unique ID associated with that story. This is a 36-character string found at the end of the story URL. For example, for URL `https://brownclps.github.io/LingView/#/story/97b8ab3b-d2a5-428a-aa68-0aa304ba1c44`, the ID is `97b8ab3b-d2a5-428a-aa68-0aa304ba1c44`.
+
+With this unique ID copied to your clipboard, return to your terminal and type the following command: `node preprocessing/edit.js unique_id` where `unique_id` is replaced with the 36-character ID. This script shows a multiple-choice question, allowing you to choose what category you want to edit, for example `title`, `description`, `genre`, etc. It will ask you to confirm the changes. After editing the file, run the rebuild script again so that the changes will appear on the LingView site.
