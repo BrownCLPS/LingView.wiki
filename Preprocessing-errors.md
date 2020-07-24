@@ -54,7 +54,7 @@ TypeError: Cannot read property 'Symbol(Symbol.iterator)' of undefined
 ```
 or more generally, any error message that says `TypeError` and `undefined`, and which doesn't mention any of LingView's dependencies (see previous section).
 
-This error indicates an unsupported data format. For example, the only supported format for FLEx files is Verifiable Generic XML. If you export your FLEx file using another format, such as Flextext or Microsoft Word XML, you  will encounter this error when you run the `preprocessing/rebuild.js` script. 
+This error indicates an unsupported data format. For example, the only supported formats for FLEx files are Verifiable Generic XML and Flextext. If you export your FLEx file using another format, such as Microsoft Word XML, you  will encounter this error when you run the `preprocessing/rebuild.js` script. 
 
 This error might also be caused by a bug in LingView. We've tested LingView on a variety of FLEx and ELAN files, but it's always possible that we missed something. For example, we didn't do extensive testing for part-of-speech tags or other closed-class annotations, so LingView might error when processing some FLEx or ELAN files that include them. 
 
