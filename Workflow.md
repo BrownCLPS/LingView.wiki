@@ -66,3 +66,5 @@ Most of the JavaScript code that runs on the site is stored in js/bundle.js. Thi
     npm run webpack
 
 This will update the bundle.js file and modify the site accordingly. 
+
+Most LingView users don't need to change the UI, but if you want to add an About page, change the UI's display language to something other than English, or make other changes to how LingView displays your content, this is how to do it. 
