@@ -13,7 +13,7 @@ This will read the required packages from the package.json file and install them
 # Adding files
 This section describes the steps for displaying your own ELAN and FLEx files using the LingView software. 
 ## Export and place files
-For ELAN, the program automatically generates .eaf files. Simply copy these files to the data/elan_files directory. For FLEx, you must export the files into the correct XML format. To do so, open the file in FLEx, go to the "Analyze" tab, and select either `File > Export Interlinear > Verifiable generic XML` or `File > Export Interlinear > FLEXTEXT`. Save the resulting .xml file in the data/flex_files directory. 
+For ELAN, the program automatically generates .eaf files. Simply copy these files to the data/elan_files directory. For FLEx, you must export the files into the correct XML format. To do so, open the file in FLEx, go to the "Analyze" tab, and select either `File > Export Interlinear > Verifiable generic XML` or `File > Export Interlinear > FLEXTEXT`. (If your FLEx file has audio or video, use `FLEXTEXT`.) Save the resulting .xml file in the data/flex_files directory. 
 
 Place any corresponding media files (WAV, MP3, or MP4) into the data/media_files directory. 
 
