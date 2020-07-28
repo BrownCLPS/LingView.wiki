@@ -1,7 +1,7 @@
 Occasionally, updates to the LingView software are published to GitHub. If you're downloading LingView for the first time, you automatically get the latest version. If you're already using LingView, here's how to update to the latest version: 
 1. Save a copy of your `data` directory, to avoid losing your data.
 2. Delete your `LingView` directory. 
-3. Download LingView as a .zip file, using the green button on main LingView page on GitHub.
+3. Download LingView as a .zip file, using the green button on the main LingView page on GitHub.
 4. Extract the .zip file to the same location as your old (deleted) `LingView` directory, and rename it from `LingView-master` to simply `LingView`. 
 5. Replace the new `data` directory with your old `data` directory. 
 
