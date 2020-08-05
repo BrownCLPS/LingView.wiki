@@ -10,6 +10,12 @@ If you do not have Node.js installed, you will need it to run the pre-processing
 
 This will read the required packages from the package.json file and install them for you. It is preferable to use NPM version 4.6.x for this process.
 
+Then run
+
+    npm run webpack
+
+This will pack the LingView site into a form that can be easily displayed on the web. 
+
 # Adding files
 This section describes the steps for displaying your own ELAN and FLEx files using the LingView software. 
 ## Export and place files
