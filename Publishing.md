@@ -12,9 +12,9 @@ Most large institutions (universities, etc.) have their own servers, with techni
 
 # Using GitHub Pages
 
-Here's how to publish your LingView website on GitHub Pages. 
+Here's how to publish your LingView website on [GitHub Pages](https://pages.github.com). 
 
-Lingview uses the `webpack` command to pack your annotations and media and its computer code into a functioning website. You need to run this program once for LingView's content to load at all, and again after each time you make changes in order for your changes to show up on your LingView site. You can run webpack manually on your own computer, which is simpler to set up, or you can configure GitHub to automatically run it for you each time, which is more convenient in the long term. 
+Lingview uses the `webpack` command to pack your annotations and media and its computer code into a functioning website. You need to run this program once for LingView's content to load at all, and again after each time you make changes in order for your changes to show up on your LingView site. You can run webpack manually on your own computer, which is simpler to set up, or you can configure GitHub to automatically run it for you each time.
 
 ## Method #1: Run webpack on your computer
 1. Install your fork of the repository to your computer (download it, download Node and NPM, and then run `npm install`). 
@@ -23,7 +23,7 @@ Lingview uses the `webpack` command to pack your annotations and media and its c
 4. Commit and push your changes. 
 5. In GitHub, click on the Settings tab and scroll down to the GitHub Pages section. Then select the master branch source and click on the Save button. 
 6. Your LingView website is now published! Go to http://username.github.io/LingView (where "username" is replaced by your username) to view it and make sure everything is working. 
-7. To make further changes to your LingView website: make the changes on your computer, then do `npm run webpack`, and finally push your changes to GitHub. The changes won't appear on your website until you do all three steps. 
+7. To make further changes to your LingView website: Make the changes on your computer, then do `npm run webpack`. If you want to, you may test your changes by opening the `index.html` file in your browser. Finally, push your changes to GitHub (on the master branch) to make them appear on your site.  
 
 ## Method #2: Run webpack automatically in GitHub
 (Instructions coming soon.)
