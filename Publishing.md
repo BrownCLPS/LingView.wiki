@@ -31,7 +31,7 @@ If you have any files larger than 1 MB, see the end of this section for special 
 (Instructions coming soon.)
 
 ## Large Files
-If you have files larger than 1 MB, GitHub won't let you add them directly. Unfortunately, GitHub Pages [doesn't work](https://github.com/git-lfs/git-lfs/issues/2725) with [Git Large File Storage (LFS)](https://git-lfs.github.com/), so you will need an alternate way to store your large files. We recommend Google Drive, which is what we use on our own LingView pages. 
+If you have files larger than 1 MB, GitHub won't let you add them directly. Unfortunately, GitHub Pages [doesn't work](https://github.com/git-lfs/git-lfs/issues/2725) with [Git Large File Storage](https://git-lfs.github.com/), so you will need an alternate way to store your large files. We recommend Google Drive, which is what we use on our own LingView pages. 
 
 Here's how it works: 
 - put the media files in your Google Drive folder, with link sharing enabled
