@@ -16,6 +16,8 @@ Here's how to publish your LingView website on [GitHub Pages](https://pages.gith
 
 Lingview uses the `webpack` command to pack your annotations and media and its computer code into a functioning website. You need to run this program once for LingView's content to load at all, and again after each time you make changes in order for your changes to show up on your LingView site. You can run webpack manually on your own computer, which is simpler to set up, or you can configure GitHub to automatically run it for you each time.
 
+If you have any files larger than 1 MB, see the end of this section for special instructions. 
+
 ## Method #1: Run webpack on your computer
 1. Install your fork of the repository to your computer (download it, download Node and NPM, and then run `npm install`). 
 2. Edit the `.gitignore` file so that it only contains `node_modules/` and `.idea/`. Delete everything else from this file. 
@@ -27,3 +29,11 @@ Lingview uses the `webpack` command to pack your annotations and media and its c
 
 ## Method #2: Run webpack automatically in GitHub
 (Instructions coming soon.)
+
+## Large Files
+If you have files larger than 1 MB, GitHub won't let you add them directly. Unfortunately, GitHub Pages [doesn't work](https://github.com/git-lfs/git-lfs/issues/2725) with [Git Large File Storage (LFS)](https://git-lfs.github.com/), so you will need an alternate way to store your large files. We recommend Google Drive, which is what we use on our own LingView pages. 
+
+Here's how it works: 
+- put the media files in your Google Drive folder, with link sharing enabled
+- tell LingView where to find your Google Drive folder by saving its URL as an environment variable named `GDRIVE_MEDIA_FOLDER_ID`. Here's a decent [tutorial](https://linuxhint.com/bash-environment-variables/#:~:text=In%20a%20Bash%20environment%2C%20there,Local%20Variables) on environment variables; apologies for the ads! 
+- When LingView looks for media files, if it can't find a matching audio/video file in data/media_files, it looks in Google Drive.
