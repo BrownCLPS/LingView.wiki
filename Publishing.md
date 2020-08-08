@@ -1,4 +1,4 @@
-There are many ways to publish your LingView website to the internet. You can run your own server, use a cloud provider like Azure or AWS, use GitHub's "Pages" feature, or your institution may have a server that you can use. 
+There are many ways to publish your LingView website to the internet. You can use GitHub's "Pages" feature, run your own server, use a cloud provider like Azure or AWS, or your institution may have a server that you can use. 
 
 # Which option is best for me?
 
