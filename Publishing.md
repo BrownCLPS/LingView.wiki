@@ -29,7 +29,18 @@ If you have any files larger than 1 MB, see the end of this section for special 
 8. To make further changes to your LingView website: Make the changes on your computer, then do `npm run webpack`. If you want to, you may test your changes by opening the `index.html` file in your browser. Finally, push your changes to GitHub (on the master branch) to make them appear on your site.  
 
 ## Method #2: Run webpack automatically in GitHub
-(Instructions coming soon.)
+1. Create your own LingView repository on GitHub. You can do this by clicking the "Fork" button in the top right corner of the BrownCLPS/LingView repository. Or, if you already have LingView on your computer, you can create an empty repository on GitHub and then upload the files from your computer.
+2. If you haven't already, install your LingView repository to your computer (download it, download Node and NPM, and then run npm install).
+3. Save a copy of your `.gitignore` file to your desktop.
+4. Edit your `.gitignore` file so that it only contains the following two lines: 
+```
+node_modules/
+.idea/
+```
+4. Do npm run webpack.
+5. Commit and push your changes.
+6. Replace your `.gitignore` file with the copy from your desktop, in order to bring back the lines you deleted earlier. Commit and push this change. 
+7. To make further changes to your LingView website: Just make the changes. When you push them to the master branch, GitHub will automatically run `preprocessing/rebuild.js` and `npm run webpack` so that your changes will be reflected on the website. If you want to review your changes before publishing them, you should make the changes on your computer, then do `npm run webpack`, and open the index.html file in your browser to review the result. 
 
 ## Large Files
 If you have files larger than 1 MB, GitHub won't let you add them directly. Unfortunately, GitHub Pages [doesn't work](https://github.com/git-lfs/git-lfs/issues/2725) with [Git Large File Storage](https://git-lfs.github.com/), so you will need an alternate way to store your large files. We recommend Google Drive, which is what we use on our own LingView pages. 
