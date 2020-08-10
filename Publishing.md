@@ -2,7 +2,7 @@ There are many ways to publish your LingView website to the internet. You can us
 
 # Which option is best for me?
 
-In most cases, we recommend **GitHub Pages**, because it's free, reasonably beginner-friendly, and can be set up quickly. If your LingView site has files larger than 1 MB, such as videos or WAV files that are more than a few seconds long, you will also need a file hosting service such as Google Drive. Everything you publish on GitHub Pages is available to the public, so you shouldn't use it if your LingView site contains confidential information. 
+In most cases, we recommend **GitHub Pages**, because it's free, reasonably beginner-friendly, and can be set up quickly. Unfortunately, if your LingView site has files larger than 1 MB, such as videos or WAV files that are more than a few seconds long, you will need to host those files separately on your own file server or your institution's servers. Everything you publish on GitHub Pages is available to the public, so you shouldn't use it if your LingView site contains confidential information. 
 
 Publishing a website from **your own server** requires more technical expertise, so we don't recommend it unless you are already comfortable with server administration. If you configure your server improperly or fail to keep it up to date, you risk exposing yourself to data leaks and unauthorized file edits, and your server might be used by evildoers to distribute malware. (However, running a _local server_ to test LingView on your own computer is perfectly safe.) Your LingView site is only available while your server computer is powered on and connected to the internet. Also, for security, most home and office networks only allow communications that are initiated by computers _inside_ the network. This means that unless you change your network configuration, your LingView site will only be available to computers on your home or office network, not to the outside world.
 
@@ -44,9 +44,36 @@ node_modules/
 7. To make further changes to your LingView website: Just make the changes. When you push them to the master branch, GitHub will automatically run `preprocessing/rebuild.js` and `npm run webpack` so that your changes will be reflected on the website. If you want to review your changes before publishing them, you should make the changes on your computer, then do `npm run webpack`, and open the index.html file in your browser to review the result. 
 
 ## Large Files
-If you have files larger than 1 MB, GitHub won't let you add them directly. Unfortunately, GitHub Pages [doesn't work](https://github.com/git-lfs/git-lfs/issues/2725) with [Git Large File Storage](https://git-lfs.github.com/), so you will need an alternate way to store your large files. We recommend Google Drive, which is what we use on our own LingView pages. 
+If you have files larger than 1 MB, GitHub won't let you add them directly. GitHub suggests its [Large File Storage](https://git-lfs.github.com/) tool when you try to upload large files, but unfortunately that tool [doesn't work](https://github.com/git-lfs/git-lfs/issues/2725) with GitHub Pages. You need to either reduce the size of your files, or host them on a file server. 
 
-Here's how it works (more detailed steps coming soon): 
-- put the media files in your Google Drive folder, with link sharing enabled
-- tell LingView where to find your Google Drive folder by saving its URL as an environment variable named `GDRIVE_MEDIA_FOLDER_ID`. Here's a decent [tutorial](https://linuxhint.com/bash-environment-variables/#:~:text=In%20a%20Bash%20environment%2C%20there,Local%20Variables) on environment variables; apologies for the ads! 
-- When LingView looks for media files, if it can't find a matching audio/video file in data/media_files, it looks in Google Drive.
+### Reducing File Size
+You can reduce the size of your audio and video files by changing their file format and/or decreasing their quality. 
+
+Here are approximate file sizes per minute for audio:
+
+| Audio or video? | Format | Quality | size per minute |
+| --- | --- | --- | --- | --- |
+| audio | .wav | CD quality (44.1 kHz sample rate, 16-bit, stereo) | 10 MB |
+| audio | .wav | good speech-quality (22.05 kHz sample rate, 16-bit, mono) | 2.5 MB |
+| audio | .wav | low speech-quality (12 kHz sample rate, 8-bit, mono) | 700 kB |
+| audio | .mp3 | CD quality (160 kBps) | 1.2 MB |
+| audio | .mp3 | good speech-quality (128 kBps) | 960 kB |
+| audio | .mp3 | low speech-quality (96 kBps) | 720 kB |
+
+Sources for table: [Colin Crawley, "Audio File Size Calculator"](https://www.colincrawley.com/audio-file-size-calculator/), [Ursula Hoffman, "Audio -- basic technical information"](https://www.lehman.edu/faculty/hoffmann/itc/techteach/audio/audiotechinfo.html), [Wikipedia "Bit Rate"](https://en.wikipedia.org/wiki/Bit_rate#MP3)
+
+It may make sense to use .wav if you want to enable your website's viewers to conduct their own phonetic analysis (using a program such as [Praat](https://www.fon.hum.uva.nl/praat/)) on a downloaded copy of your audio file. Otherwise, we recommend converting your audio files to .mp3, because it can make them much smaller while preserving good sound quality. 
+
+If necessary, you can further reduce file size by splitting your FLEx or ELAN file into shorter clips, each with its own audio and/or video. You can do this manually (which might be quite cumbersome!), or you may be able to use a [clip media script](https://archive.mpi.nl/forums/t/split-elan-file-including-audio/2434). LingView treats each FLEx and ELAN file as a completely separate document, so there's no built-in support for viewing the clips one after another. To increase the ease of viewing your LingView site, consider [updating each clip's description](https://github.com/BrownCLPS/LingView/wiki/Metadata#from-the-editjs-script) to link to the previous and next clips. 
+
+### Hosting Large Files
+**Caveat:** Each of these file storage methods for LingView may require slight changes to LingView before it can work. We've only tested LingView with our own institutional servers, not with the other methods. We hope to improve LingView's compatibility with other file hosting options in the future. 
+
+We recommend hosting your large files on your **institution's servers**, if possible. For videos only, **YouTube** is a free option. A paid, cloud-based file server such as **Amazon S3** would also work well. (Unfortunately, Google Drive has overall and per-file [rate limits](https://stackoverflow.com/questions/10311969/what-is-the-limit-on-google-drive-api-usage) that make it unsuitable for all but the lowest-traffic LingView websites.) 
+
+Here's a rough sketch of how it works: 
+- Put the media files on your server, YouTube Channel, or S3 bucket. Make sure each file has its own URL that you can use to view it over the internet. 
+- Tell LingView where to find your media by saving your file server URL as an environment variable named `REMOTE_MEDIA_PATH`. 
+- When LingView looks for media files, if it can't find a matching audio or video file in `data/media_files/`, it looks for files with a matching name in your remote media path.
+
+If you can't get LingView's automatic media file search to work with your file server, you may also be able to enter the URL for each of your media files manually. 
