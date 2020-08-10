@@ -29,6 +29,7 @@ If you have any files larger than 1 MB, see the end of this section for special 
 8. To make further changes to your LingView website: Make the changes on your computer, then do `npm run webpack`. If you want to, you may test your changes by opening the `index.html` file in your browser. Finally, push your changes to GitHub (on the master branch) to make them appear on your site.  
 
 ## Method #2: Run webpack automatically in GitHub
+_**Note**: This section is a draft. It may contain errors. If it doesn't work for you, please tell kalinda.pride@gmail.com and then use Method #1 instead._ 
 1. Create your own LingView repository on GitHub. You can do this by clicking the "Fork" button in the top right corner of the BrownCLPS/LingView repository. Or, if you already have LingView on your computer, you can create an empty repository on GitHub and then upload the files from your computer.
 2. If you haven't already, install your LingView repository to your computer (download it, download Node and NPM, and then run npm install).
 3. Save a copy of your `.gitignore` file to your desktop.
@@ -45,7 +46,7 @@ node_modules/
 ## Large Files
 If you have files larger than 1 MB, GitHub won't let you add them directly. Unfortunately, GitHub Pages [doesn't work](https://github.com/git-lfs/git-lfs/issues/2725) with [Git Large File Storage](https://git-lfs.github.com/), so you will need an alternate way to store your large files. We recommend Google Drive, which is what we use on our own LingView pages. 
 
-Here's how it works: 
+Here's how it works (more detailed steps coming soon): 
 - put the media files in your Google Drive folder, with link sharing enabled
 - tell LingView where to find your Google Drive folder by saving its URL as an environment variable named `GDRIVE_MEDIA_FOLDER_ID`. Here's a decent [tutorial](https://linuxhint.com/bash-environment-variables/#:~:text=In%20a%20Bash%20environment%2C%20there,Local%20Variables) on environment variables; apologies for the ads! 
 - When LingView looks for media files, if it can't find a matching audio/video file in data/media_files, it looks in Google Drive.
