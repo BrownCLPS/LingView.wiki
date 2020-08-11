@@ -52,13 +52,13 @@ You can reduce the size of your audio and video files by changing their file for
 Here are approximate file sizes per minute for audio:
 
 | Audio or video? | Format | Quality | size per minute |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | --- |
 | audio | .wav | CD quality (44.1 kHz sample rate, 16-bit, stereo) | 10 MB |
-| audio | .wav | good speech-quality (22.05 kHz sample rate, 16-bit, mono) | 2.5 MB |
-| audio | .wav | low speech-quality (12 kHz sample rate, 8-bit, mono) | 700 kB |
+| audio | .wav | good quality for speech (22.05 kHz sample rate, 16-bit, mono) | 2.5 MB |
+| audio | .wav | low quality for speech (12 kHz sample rate, 8-bit, mono) | 700 kB |
 | audio | .mp3 | CD quality (160 kBps) | 1.2 MB |
-| audio | .mp3 | good speech-quality (128 kBps) | 960 kB |
-| audio | .mp3 | low speech-quality (96 kBps) | 720 kB |
+| audio | .mp3 | good quality for speech (128 kBps) | 960 kB |
+| audio | .mp3 | low quality for speech (96 kBps) | 720 kB |
 
 Sources for table: [Colin Crawley, "Audio File Size Calculator"](https://www.colincrawley.com/audio-file-size-calculator/), [Ursula Hoffman, "Audio -- basic technical information"](https://www.lehman.edu/faculty/hoffmann/itc/techteach/audio/audiotechinfo.html), [Wikipedia "Bit Rate"](https://en.wikipedia.org/wiki/Bit_rate#MP3)
 
