@@ -62,8 +62,8 @@ Quality: .wav files are usually recorded at "CD quality," which gives good detai
 | **.mp3** | **good** quality for speech (128 kBps) | **960 kB** |
 | **.mp3** | **low** quality for speech (96 kBps) | **720 kB** |
 | **.mp4** | **720p** video, encoded with [H.264](https://en.wikipedia.org/wiki/Advanced_Video_Coding) in ffmpeg or Handbrake | **150 MB** |
-| **.mp4** | **480p** video, encoded with [H.264](https://en.wikipedia.org/wiki/Advanced_Video_Coding) in ffmpeg or Handbrake | **60 MB** |
 | **.mp4** | **240p** video, encoded with [H.264](https://en.wikipedia.org/wiki/Advanced_Video_Coding) in ffmpeg or Handbrake | **24 MB** |
+| **.mp4** | **minimum quality** talking head video (may require an encoding that's not available to the public) | **960 kB** |
 
 Sources: 
 - [Colin Crawley, "Audio File Size Calculator"](https://www.colincrawley.com/audio-file-size-calculator/)
