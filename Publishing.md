@@ -47,29 +47,35 @@ node_modules/
 If you have files larger than 1 MB, GitHub won't let you add them directly. GitHub suggests its [Large File Storage](https://git-lfs.github.com/) tool when you try to upload large files, but unfortunately that tool [doesn't work](https://github.com/git-lfs/git-lfs/issues/2725) with GitHub Pages. You need to either reduce the size of your files, or host them on a file server. 
 
 ### Reducing File Size
-You can reduce the size of your audio and video files by changing their file format and/or decreasing their quality. 
+You can reduce the size of your audio and video files by changing their file format, decreasing their quality, and/or using shorter-duration files. 
 
-Here are approximate file sizes per minute for audio:
+We recommend converting your audio files to .mp3, because it can make them much smaller while preserving good sound quality. However, note that phonetics software like [Praat](https://www.fon.hum.uva.nl/praat/) works only with .wav files, not with .mp3. So, if your audience wants to do their own phonetic analysis of your audio files, consider leaving your files in .wav format. 
 
-| Audio or video? | Format | Quality | Size per Minute |
-| --- | --- | --- | --- |
-| audio | **.wav** | **CD** quality (44.1 kHz sample rate, 16-bit, stereo) | **10 MB** |
-| audio | **.wav** | **good** quality for speech (22.05 kHz sample rate, 16-bit, mono) | **2.5 MB** |
-| audio | **.wav** | **low** quality for speech (12 kHz sample rate, 8-bit, mono) | **700 kB** |
-| audio | **.mp3** | **CD** quality (160 kBps) | **1.2 MB** |
-| audio | **.mp3** | **good** quality for speech (128 kBps) | **960 kB** |
-| audio | **.mp3** | **low** quality for speech (96 kBps) | **720 kB** |
+Quality: .wav files are usually recorded at "CD quality," which gives good detail and fidelity, even for music with a large range of intensities and frequencies. For speech, which involves a smaller range of frequencies, "CD quality" provides no noticeable benefit over "good quality." "Low quality" recordings of speech are noticeably worse, but still good enough for many linguistic applications. 
 
-Sources for table: [Colin Crawley, "Audio File Size Calculator"](https://www.colincrawley.com/audio-file-size-calculator/), [Ursula Hoffman, "Audio -- basic technical information"](https://www.lehman.edu/faculty/hoffmann/itc/techteach/audio/audiotechinfo.html), [Wikipedia "Bit Rate"](https://en.wikipedia.org/wiki/Bit_rate#MP3)
+| Format | Quality | Size per Minute |
+| --- | --- | --- |
+| **.wav** | **CD** quality (44.1 kHz sample rate, 16-bit, stereo) | **10 MB** |
+| **.wav** | **good** quality for speech (22.05 kHz sample rate, 16-bit, mono) | **2.5 MB** |
+| **.wav** | **low** quality for speech (12 kHz sample rate, 8-bit, mono) | **700 kB** |
+| **.mp3** | **CD** quality (160 kBps) | **1.2 MB** |
+| **.mp3** | **good** quality for speech (128 kBps) | **960 kB** |
+| **.mp3** | **low** quality for speech (96 kBps) | **720 kB** |
+| **.mp4** | **720p** video, encoded with [H.264](https://en.wikipedia.org/wiki/Advanced_Video_Coding) in ffmpeg or Handbrake | **150 MB** |
+| **.mp4** | **480p** video, encoded with [H.264](https://en.wikipedia.org/wiki/Advanced_Video_Coding) in ffmpeg or Handbrake | **60 MB** |
+| **.mp4** | **240p** video, encoded with [H.264](https://en.wikipedia.org/wiki/Advanced_Video_Coding) in ffmpeg or Handbrake | **24 MB** |
 
-It may make sense to use .wav if you want to enable your website's viewers to conduct their own phonetic analysis (using a program such as [Praat](https://www.fon.hum.uva.nl/praat/)) on a downloaded copy of your audio file. Otherwise, we recommend converting your audio files to .mp3, because it can make them much smaller while preserving good sound quality. 
+Sources: 
+- [Colin Crawley, "Audio File Size Calculator"](https://www.colincrawley.com/audio-file-size-calculator/)
+- [Ursula Hoffman, "Audio -- basic technical information"](https://www.lehman.edu/faculty/hoffmann/itc/techteach/audio/audiotechinfo.html)
+- [Wikipedia "Bit Rate"](https://en.wikipedia.org/wiki/Bit_rate)
 
 If necessary, you can further reduce file size by splitting your FLEx or ELAN file into shorter clips, each with its own audio and/or video. You can do this manually (which might be quite cumbersome!), or you may be able to use a [clip media script](https://archive.mpi.nl/forums/t/split-elan-file-including-audio/2434). LingView treats each FLEx and ELAN file as a completely separate document, so there's no built-in support for viewing the clips one after another. To increase the ease of viewing your LingView site, consider [updating each clip's description](https://github.com/BrownCLPS/LingView/wiki/Metadata#from-the-editjs-script) to link to the previous and next clips. 
 
 ### Hosting Large Files
-_**Caveat:** Each of these file storage methods for LingView may require changes to LingView before it can work. We've only tested LingView with our own institutional servers, not with the other methods. We hope to improve LingView's compatibility with other file hosting options in the future._
+_**Caveat:** Each of these file storage methods for LingView may require changes to LingView before it can work. We've only tested LingView with our own institutional servers, not with other methods of file hosting. We hope to improve LingView's compatibility with other file hosting options in the future._
 
-We recommend hosting your large files on your **institution's servers**, if possible. For videos only, **YouTube** is a free option. A paid, cloud-based file server such as **Amazon S3** would also work well. (Unfortunately, Google Drive has overall and per-file [rate limits](https://stackoverflow.com/questions/10311969/what-is-the-limit-on-google-drive-api-usage) that make it unsuitable for all but the lowest-traffic LingView websites.) 
+We recommend hosting your large files on your **institution's servers**, if possible. For videos only, **YouTube** is a free option. A paid, cloud-based file server such as **Amazon S3** would also work well. Unfortunately, Google Drive has overall and per-file [rate limits](https://stackoverflow.com/questions/10311969/what-is-the-limit-on-google-drive-api-usage) that make it unsuitable for all but the lowest-traffic LingView websites.
 
 Here's a rough sketch of how it works: 
 - Put the media files on your server, YouTube Channel, or S3 bucket. Make sure each file has its own URL that you can use to view it over the internet. 
