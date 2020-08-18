@@ -13,7 +13,7 @@ To fix this, put the .mp3 or .mp4 file in the media_files directory and rename i
 
 If you'd rather not use a matching file name, or if you want to use a different file type such as .wav, there are two other ways to fix the error. In either case, start by putting your audio or video file in the media_files directory. Then option 1 is to open the ELAN file, choose Edit and then Linked Files from the menu, and locate the file you just placed in the media_files directory. Option 2 is to use the edit.js script, which will prompt you for the name of your audio or video file. Finally, after either option, run the `preprocessing/rebuild.js` script again. 
 
-If you don't want to give LingView an audio or video file right now, you can ignore the error and everything else will still work. 
+If you don't want to give LingView an audio or video file right now, **you can ignore the error** and everything else will still work. 
 
 ## Errors with third-party software ("dependencies")
 LingView depends on several publicly available software packages (called "dependencies") to complete certain tasks. When running a LingView script for the first time, you might see an error message that one of these dependencies is "undefined" or couldn't be found. This indicates that the installation of LingView on your computer was incomplete or incorrect. 
@@ -54,11 +54,20 @@ TypeError: Cannot read property 'Symbol(Symbol.iterator)' of undefined
 ```
 or more generally, any error message that says `TypeError` and `undefined`, and which doesn't mention any of LingView's dependencies (see previous section).
 
-This error indicates an unsupported data format. For example, the only supported formats for FLEx files are Verifiable Generic XML and Flextext. If you export your FLEx file using another format, such as Microsoft Word XML, you  will encounter this error when you run the `preprocessing/rebuild.js` script. 
+This error indicates an unsupported data format. For example, the only supported formats for FLEx files are Verifiable Generic XML and Flextext. If you export your FLEx file using another format, such as Microsoft Word XML, you will encounter this error when you run the `preprocessing/rebuild.js` script. 
 
 This error might also be caused by a bug in LingView. We've tested LingView on a variety of FLEx and ELAN files, but it's always possible that we missed something. For example, we didn't do extensive testing for part-of-speech tags or other closed-class annotations, so LingView might error when processing some FLEx or ELAN files that include them. 
 
+A similar-looking error is caused when your Node.js version is out-of-date. This error is actually related to LingView's dependencies, not to an unsupported FLEx or ELAN format: 
+```
+TypeError: Cannot read property ‘readdir’ of undefined
+    at Promise.all.then (C:\Users\Kalinda\Desktop\GitHub\LingView\preprocessing\rebuild.js:64:23)
+    at <anonymous>
+    ...
+```
+
 First steps:
+- Check which version of Node.js you have by running `node --version` in your terminal. If the version is less than 10.0.0, you should [download the Node installer](https://nodejs.org) and run it. If you're using `nvm`, you also need to tell nvm to use the newly-installed version, for example, `nvm use 12.4.8`. Finally, run `npm install`. 
 - Use the error message to identify which file type is causing the error. In this example, the first file is `preprocessing\flex_utils.js`, indicating a problem with FLEx rather than ELAN. The function names at the beginning of each line (`getParagraphSentences`, `Object.getDocumentFirstWord`, etc.) might also mention either FLEx or ELAN. 
 - If the error occurred while running the `preprocessing/rebuild.js` script, note that the problem might be with *any* of the files being processed, not necessarily the first or last filename that was printed out. 
 - Check for incorrect file extensions. The `data/elan_files` directory should contain only `.eaf` and `.pfsx` files, and the `data/flex_files` directory should contain only `.xml` files. Remove any files with incorrect file extensions, or replace them with the correct data type by re-exporting from FLEx. Then run the script again to see if that fixed the problem. 
@@ -66,7 +75,7 @@ First steps:
 
 If all else fails ("deep clean" method):
 1. Copy your `data` directory elsewhere, to avoid losing anything.
-2. Empty out your `data/flex_files` and `data/elan_files`, and replace your `data/index.json` and `data/database.json` with the ones from this GitHub repository. 
+2. Empty out your `data/flex_files` and `data/elan_files`, and replace your `data/index.json` and `data/database.json` with the ones from the BrownCLPS/LingView repository on GitHub. 
 3. Run `preprocessing/rebuild.js` so that LingView recognizes the added files, then run the error-causing script (if different from `rebuild.js`). If you get an error this time, then the problem is something else, not one of your FLEx or ELAN files. Please email kalinda.pride@gmail.com for help, and include the error message in your email. 
 4. Add back your FLEx and ELAN files one at a time, re-running `preprocessing/rebuild.js` and then the error-causing script after each one. When you add an ELAN file, add its .pfsx file at the same time, if there is one. 
 5. When the error comes back, stop and examine the file you just added. If it's an ELAN file: Open it in ELAN. If you can successfully open, view, and edit it, then your file is fine and this is a bug in LingView; otherwise, your file got corrupted somehow and you will need to re-create or fix it. If it's a FLEx file: re-export it from FLEx, making sure to choose the "Verifiable Generic XML" format. If this doesn't resolve the error, your file is fine and this is a bug in LingView. 
