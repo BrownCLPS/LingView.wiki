@@ -79,7 +79,6 @@ We recommend hosting your large files on your **institution's servers**, if poss
 
 Here's a rough sketch of how it works: 
 - Put the media files on your server, YouTube Channel, or S3 bucket. Make sure each file has its own URL that you can use to view it over the internet. 
+- Tell LingView to look for remote media by setting an environment variable named `MISSING_MEDIA` to `link` (in most cases) or `ignore` (if you're running the LingView scripts on your own computer, and you've configured your remote file storage to act as part of your computer's file system). 
 - Tell LingView where to find your media by saving your file server URL as an environment variable named `REMOTE_MEDIA_PATH`. 
 - When LingView looks for media files, if it can't find a matching audio or video file in `data/media_files/`, it looks for files with a matching name in your remote media path.
-
-If you can't get LingView's automatic media file search to work with your file server, you may also be able to enter the URL for each of your media files manually. 
