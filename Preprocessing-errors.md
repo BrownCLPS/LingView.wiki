@@ -67,7 +67,7 @@ TypeError: Cannot read property ‘readdir’ of undefined
 ```
 
 First steps:
-- Check which version of Node.js you have by running `node --version` in your terminal. If the version is less than 10.0.0, you should [download the Node installer](https://nodejs.org) and run it. If you're using `nvm`, you also need to tell nvm to use the newly-installed version, for example, `nvm use 12.4.8`. Finally, run `npm install`. 
+- Check your Node.js version by running `node --version` in your terminal. If it's less than 10.0.0, [download the Node installer](https://nodejs.org) and run it. If you're using `nvm`, you also need to tell nvm to use the newly-installed version, for example, `nvm use 12.4.8`. Finally, run `npm install`. 
 - Use the error message to identify which file type is causing the error. In this example, the first file is `preprocessing\flex_utils.js`, indicating a problem with FLEx rather than ELAN. The function names at the beginning of each line (`getParagraphSentences`, `Object.getDocumentFirstWord`, etc.) might also mention either FLEx or ELAN. 
 - If the error occurred while running the `preprocessing/rebuild.js` script, note that the problem might be with *any* of the files being processed, not necessarily the first or last filename that was printed out. 
 - Check for incorrect file extensions. The `data/elan_files` directory should contain only `.eaf` and `.pfsx` files, and the `data/flex_files` directory should contain only `.xml` files. Remove any files with incorrect file extensions, or replace them with the correct data type by re-exporting from FLEx. Then run the script again to see if that fixed the problem. 
