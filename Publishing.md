@@ -77,10 +77,10 @@ If necessary, you can further reduce file size by splitting your FLEx or ELAN fi
 ### Hosting Large Files
 _**Caveat:** Each of these file storage methods for LingView may require changes to LingView before it can work. We've only tested LingView with our own institutional servers, not with other methods of file hosting. We hope to improve LingView's compatibility with other file hosting options in the future._
 
-We recommend hosting your large files on your **institution's servers**, if possible. For videos only, **YouTube** is a free option. A paid, cloud-based file server such as **Amazon S3** would also work well. Unfortunately, Google Drive has overall and per-file [rate limits](https://stackoverflow.com/questions/10311969/what-is-the-limit-on-google-drive-api-usage) that make it unsuitable for all but the lowest-traffic LingView websites.
+We recommend hosting your large files on your **institution's servers**, if possible. A paid, cloud-based file server such as **Amazon S3** would also work well. Unfortunately, Google Drive has overall and per-file [rate limits](https://stackoverflow.com/questions/10311969/what-is-the-limit-on-google-drive-api-usage) that make it unsuitable for all but the lowest-traffic LingView websites. LingView isn't currently compatible with videos hosted on YouTube, but we hope to add this feature in the future. 
 
-Here's a rough sketch of how it works: 
-- Put the media files on your server, YouTube Channel, or S3 bucket. Make sure each file has its own URL that you can use to view it over the internet. 
-- Tell LingView to look for remote media by setting an environment variable named `MISSING_MEDIA` to `link` (in most cases) or `ignore` (if you're running the LingView scripts on your own computer, and you've configured your remote file storage to act as part of your computer's file system). 
+Here's a rough sketch of remote file hosting works: 
+- Put the media files on your server or in your Amazon S3 bucket. Make sure each file has its own URL that you can use to view it over the internet. 
+- Tell LingView to look for remote media by setting an environment variable named `MISSING_MEDIA` to `link` (in most cases) or `ignore` (if you've configured your remote file storage to act as part of your computer's file system). 
 - Tell LingView where to find your media by saving your file server URL as an environment variable named `REMOTE_MEDIA_PATH`. 
 - When LingView looks for media files, if it can't find a matching audio or video file in `data/media_files/`, it looks for files with a matching name in your remote media path.
