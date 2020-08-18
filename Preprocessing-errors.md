@@ -3,9 +3,11 @@ This page is a guide to some of the errors you might see in the terminal when yo
 ## ERROR: no linked audio or video
 When running `preprocessing/rebuild.js`, you might see output like the following: 
 
-`🚨  WARN: kuke_chiste.eaf is missing correctly linked audio. Attemping to find link...
+```
+🚨  WARN: kuke_chiste.eaf is missing correctly linked audio. Attemping to find link...
 ❌  ERROR: Cannot find matching audio for kuke_chiste.eaf.
-❌  ERROR: kuke_chiste.eaf has no linked audio or video in the media_files directory. It will be processed as an untimed file and no audio, video, or time alignment will be displayed on the site.`
+❌  ERROR: kuke_chiste.eaf has no linked audio or video in the media_files directory. It will be processed as an untimed file and no audio, video, or time alignment will be displayed on the site.
+```
 
 This means that LingView thinks there ought to be an audio or video file for the `kuke_chiste.eaf` file, but it wasn't able to find one. 
 
