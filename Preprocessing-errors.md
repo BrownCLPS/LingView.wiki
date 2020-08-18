@@ -17,6 +17,9 @@ If you'd rather not use a matching file name, there are two other ways to fix th
 
 If you don't want to give LingView an audio or video file right now, **you can ignore the error** and everything else will still work. 
 
+## data/index.json doesn't exist
+You might see this error the first time you run `webpack`. To fix it, run `node preprocessing/rebuild.js`, which creates the `index.json` file. 
+
 ## Errors with third-party software ("dependencies")
 LingView depends on several publicly available software packages (called "dependencies") to complete certain tasks. When running a LingView script for the first time, you might see an error message that one of these dependencies is "undefined" or couldn't be found. This indicates that the installation of LingView on your computer was incomplete or incorrect. 
 
