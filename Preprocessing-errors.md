@@ -11,9 +11,9 @@ When running `preprocessing/rebuild.js`, you might see output like the following
 
 This means that LingView thinks there ought to be an audio or video file for the `kuke_chiste.eaf` file, but it wasn't able to find one. 
 
-To fix this, put the .mp3 or .mp4 file in the media_files directory and rename it to match the ELAN file's (or FLEx file's) name, for example, `kuke_chiste.mp3`. Then run the `preprocessing/rebuild.js` script again. 
+To fix this, put the .wav, .mp3, or .mp4 file in the media_files directory and rename it to match the ELAN file's (or FLEx file's) name, for example, `kuke_chiste.mp3`. Then run the `preprocessing/rebuild.js` script again. 
 
-If you'd rather not use a matching file name, or if you want to use a different file type such as .wav, there are two other ways to fix the error. In either case, start by putting your audio or video file in the media_files directory. Then option 1 is to open the ELAN file, choose Edit and then Linked Files from the menu, and locate the file you just placed in the media_files directory. Option 2 is to use the edit.js script, which will prompt you for the name of your audio or video file. Finally, after either option, run the `preprocessing/rebuild.js` script again. 
+If you'd rather not use a matching file name, there are two other ways to fix the error. In either case, start by putting your audio or video file in the media_files directory. Then option 1 is to open the ELAN file, choose Edit and then Linked Files from the menu, and locate the file you just placed in the media_files directory. Option 2 is to use the edit.js script, which will prompt you for the name of your audio or video file. Finally, after either option, run the `preprocessing/rebuild.js` script again. 
 
 If you don't want to give LingView an audio or video file right now, **you can ignore the error** and everything else will still work. 
 
