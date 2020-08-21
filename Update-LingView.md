@@ -1,5 +1,10 @@
 Occasionally, updates to the LingView software are published to GitHub. If you're downloading LingView for the first time, you automatically get the latest version. If you're already using LingView, you can update to the latest version using a .zip file or with git. 
 
+# Why update?
+LingView updates are issued to fix bugs, improve usability, and/or add features. Examples include being able to process a wider range of documents without errors, making error messages more understandable, and adding support for a new file type. LingView updates can be safely ignored, because unlike an operating system or browser update, they don't impact security. 
+
+# How can I update?
+
 ## Update using a .zip file
 This method is simpler, but it's not recommended if you've customized the LingView software by changing `css`, `jsx`, or `preprocessing` files. 
 1. Save a copy of your `data` directory, to avoid losing your data. If you have modified other files, such as by adding content to the About page (`jsx/App/AboutPage.jsx`), save a copy of those too. You'll have to make those changes again at the end. 
@@ -28,9 +33,6 @@ git checkout -- data
 4. Run `npm install`. You may skip this step if there are no changes to the `package.json` file. 
 5. Build your LingView website as you normally would (e.g. `node preprocessing/rebuild.js` followed by `npm run webpack`). 
 6. Commit your changes. 
-
-# Why update?
-LingView updates are issued to fix bugs, improve usability, and/or add features. Examples include being able to process a wider range of documents without errors, making error messages more understandable, and adding support for a new file type. LingView updates can be safely ignored, because unlike an operating system or browser update, they don't impact security. 
 
 # Notification about updates
 There is no automatic updater for LingView. If you want to be notified about major updates, email [kalinda.pride@gmail.com](mailto:kalinda.pride@gmail.com) indicating your preference. You can also visit this GitHub site periodically to check for updates. 
