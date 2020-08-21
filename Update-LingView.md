@@ -1,13 +1,36 @@
-Occasionally, updates to the LingView software are published to GitHub. If you're downloading LingView for the first time, you automatically get the latest version. If you're already using LingView, here's how to update to the latest version: 
-1. Save a copy of your `data` directory, to avoid losing your data.
+Occasionally, updates to the LingView software are published to GitHub. If you're downloading LingView for the first time, you automatically get the latest version. If you're already using LingView, you can update to the latest version using a .zip file or with git. 
+
+## Update using a .zip file
+This method is simpler, but it's not recommended if you've customized the LingView software by changing `css`, `jsx`, or `preprocessing` files. 
+1. Save a copy of your `data` directory, to avoid losing your data. If you have modified other files, such as by adding content to the About page (`jsx/App/AboutPage.jsx`), save a copy of those too. You'll have to make those changes again at the end. 
 2. Delete your `LingView` directory. 
 3. Download LingView as a .zip file, using the green button on the [main LingView page on GitHub](https://github.com/BrownCLPS/LingView).
 4. Extract the .zip file to the same location as your old (deleted) `LingView` directory, and rename it from `LingView-master` to simply `LingView`. 
 5. Run `npm install` in your terminal.
-6. Replace the new `data` directory with your old `data` directory. 
+6. Replace the new `data` directory with your old `data` directory. Re-do any of your customizations to other files.
+7. Build your LingView website as you normally would (e.g. `node preprocessing/rebuild.js` followed by `npm run webpack`). Ta-da!
 
-## Why update?
+## Update using git on the command-line
+This method is recommended if you're comfortable with git or if you've made changes to LingView's `css`, `jsx`, or `preprocessing` files. 
+1. Start a merge from BrownCLPS/LingView by running the following commands in your terminal: 
+```bash
+git remote add upstream "https://github.com/BrownCLPS/LingView.git" 
+# If you got "fatal: remote upstream already exists", ignore it and move on
+git fetch upstream
+git merge --no-commit --no-ff "upstream/master"
+```
+2. Discard any changes to your `data` directory.
+```bash
+git reset -- data
+git checkout -- data
+```
+3. Resolve any merge conflicts. Look at the diff to make sure there are no unintended changes. 
+4. Run `npm install`. You may skip this step if there are no changes to the `package.json` file. 
+5. Build your LingView website as you normally would (e.g. `node preprocessing/rebuild.js` followed by `npm run webpack`). 
+6. Commit your changes. 
+
+# Why update?
 LingView updates are issued to fix bugs, improve usability, and/or add features. Examples include being able to process a wider range of documents without errors, making error messages more understandable, and adding support for a new file type. LingView updates can be safely ignored, because unlike an operating system or browser update, they don't impact security. 
 
-## Notification about updates
+# Notification about updates
 There is no automatic updater for LingView. If you want to be notified about major updates, email [kalinda.pride@gmail.com](mailto:kalinda.pride@gmail.com) indicating your preference. You can also visit this GitHub site periodically to check for updates. 
