@@ -1,4 +1,4 @@
-Occasionally, updates to the LingView software are published to GitHub. If you're downloading LingView for the first time, you automatically get the latest version. If you're already using LingView, you can update to the latest version using a .zip file or with git. 
+Occasionally, updates to the LingView software are published to GitHub. If you're downloading LingView for the first time, you automatically get the latest version. If you're already using LingView, you can update to the latest version using GitHub Actions, using a .zip file or with git. 
 
 # Why update?
 LingView updates are issued to fix bugs, improve usability, and/or add features. Examples include being able to process a wider range of documents without errors, making error messages more understandable, and adding support for a new file type. LingView updates can be safely ignored, because unlike an operating system or browser update, they don't impact security. 
