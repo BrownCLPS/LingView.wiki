@@ -42,6 +42,18 @@ This indicates that the installation of LingView on your computer was incomplete
 
 To fix this, download Node and NPM (if you haven't already), then run `npm install`, following the [setup instructions](https://github.com/BrownCLPS/LingView/wiki/Workflow). 
 
+## WARNING in size limit
+When running `npm run webpack`, you might see the following warnings:
+```
+WARNING in asset size limit: The following asset(s) exceed the recommended size limit (244 KiB).
+This can impact web performance.
+...
+
+WARNING in entrypoint size limit: The following entrypoint(s) combined asset size exceeds the recommended limit (244 KiB). This can impact web performance.
+...
+```
+These are normal. LingView is pretty big, especially if you're using it with large audio or video files. You can ignore these warnings. 
+
 ## SyntaxError: Unexpected number or token in JSON
 When running the `preprocessing/rebuild.js` script, you might see output like the following: 
 ```
