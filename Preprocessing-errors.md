@@ -21,9 +21,24 @@ If you don't want to give LingView an audio or video file right now, **you can i
 You might see this error the first time you run `webpack`. To fix it, run `node preprocessing/rebuild.js`, which creates the `index.json` file. 
 
 ## Errors with third-party software ("dependencies")
-LingView depends on several publicly available software packages (called "dependencies") to complete certain tasks. When running a LingView script for the first time, you might see an error message that one of these dependencies is "undefined" or couldn't be found. This indicates that the installation of LingView on your computer was incomplete or incorrect. 
+LingView depends on several publicly available software packages (called "modules" or "dependencies") to complete certain tasks. When running a LingView script for the first time, you might see an error message that one of these dependencies is "undefined" or that says "cannot find module". This indicates that the installation of LingView on your computer was incomplete or incorrect. 
 
-As of this writing, LingView's dependencies are `fs`, `util`, `xml2js`, `prompt`, `inquirer`, and `tabletojson`. 
+LingView's dependencies include `fs`, `util`, `xml2js`, `prompt`, `inquirer`, `tabletojson`, and `sync-rpc`. 
+
+To fix this, download Node and NPM (if you haven't already), then run `npm install`, following the [setup instructions](https://github.com/BrownCLPS/LingView/wiki/Workflow). 
+
+## npm ELIFECYCLE
+When running `npm run webpack`, you might see the following error message:
+```
+npm ERR! code ELIFECYCLE
+npm ERR! errno 2
+npm ERR! LingView@1.0.0 webpack: `webpack-cli --config webpack.config.js`
+npm ERR! Exit status 2
+npm ERR! 
+npm ERR! Failed at the LingView@1.0.0 webpack script.
+npm ERR! This is probably not a problem with npm. There is likely additional logging output above.
+```
+This indicates that the installation of LingView on your computer was incomplete or incorrect. 
 
 To fix this, download Node and NPM (if you haven't already), then run `npm install`, following the [setup instructions](https://github.com/BrownCLPS/LingView/wiki/Workflow). 
 
