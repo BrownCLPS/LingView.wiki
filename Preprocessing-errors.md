@@ -52,7 +52,7 @@ This can impact web performance.
 WARNING in entrypoint size limit: The following entrypoint(s) combined asset size exceeds the recommended limit (244 KiB). This can impact web performance.
 ...
 ```
-These are normal. LingView is pretty big, especially if you're using it with large audio or video files. You can ignore these warnings. 
+**You can ignore these warnings.** LingView is pretty big, especially when used with large audio or video files, but we haven't noticed bad impacts on web performance.
 
 ## SyntaxError: Unexpected number or token in JSON
 When running the `preprocessing/rebuild.js` script, you might see output like the following: 
