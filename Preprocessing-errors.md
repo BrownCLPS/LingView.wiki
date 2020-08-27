@@ -1,4 +1,4 @@
-This page is a guide to some of the errors you might see in the terminal when you run the preprocessing scripts, and what you can do about them. If you're unable to resolve the error after following these steps, contact kalinda.pride@gmail.com for help, and include the error message in your email. 
+This page is a guide to some of the errors you might see in the terminal while using LingView, and what you can do about them. If you're unable to resolve the error after following these steps, contact kalinda.pride@gmail.com for help, and include the error message in your email. 
 
 ## ERROR: no linked audio or video
 When running `preprocessing/rebuild.js`, you might see output like the following: 
