@@ -1,4 +1,4 @@
-This page is a guide to some of the errors you might see in the terminal while using LingView, and what you can do about them. If you're unable to resolve the error after following these steps, contact kalinda.pride@gmail.com for help, and include the error message in your email. 
+This page is a guide to some of the errors you might see in the terminal while using LingView, and what you can do about them. If you got an error, try searching for it on this page! If you're unable to resolve the error after following these steps, contact kalinda.pride@gmail.com for help, and include the error message in your email. 
 
 ## ERROR: no linked audio or video
 When running `preprocessing/rebuild.js`, you might see output like the following: 
@@ -41,6 +41,16 @@ npm ERR! This is probably not a problem with npm. There is likely additional log
 This indicates that the installation of LingView on your computer was incomplete or incorrect. 
 
 To fix this, download Node and NPM (if you haven't already), then run `npm install`, following the [setup instructions](https://github.com/BrownCLPS/LingView/wiki/Workflow). 
+
+## npm cb.apply is not a function
+If you install npm while another copy is already installed, npm might break. If so, whenever you try to run a command that starts with `npm`, you'll get the error message `npm ERR! cb.apply is not a function`, and npm won't actually run your commands. (If you're curious, see [the Stack Overflow Question](https://stackoverflow.com/questions/63429304/npm-err-cb-apply-is-not-a-function) and/or [the GitHub issue](https://github.com/nodejs/help/issues/2874).)
+
+To fix it, if you're on Windows:
+1. Go to `C:\Users(your username)\AppData\Roaming`.
+2. Delete the npm folder and, if there is one, the npm cache folder.
+3. Run `npm cache clean --force`.
+
+If you're on Linux, just run `npm cache clean`, or if that doesn't work, `npm cache clean --force`. 
 
 ## WARNING in size limit
 When running `npm run webpack`, you might see the following warnings:
