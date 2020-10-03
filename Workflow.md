@@ -12,7 +12,7 @@ This will read the required packages from the package.json file and install them
 
 Then run
 
-    npm run webpack
+    npm run quick-build-offline
 
 This will pack the LingView site into a form that can be easily displayed on the web. 
 
@@ -24,12 +24,11 @@ For ELAN, the program automatically generates .eaf files. Simply copy these file
 Place any corresponding media files (WAV, MP3, or MP4) into the data/media_files directory. 
 
 ## The rebuild script
-Once the ELAN, FLEx, and media files are in place, run the following two commands as described in the "Terminal" section. 
+Once the ELAN, FLEx, and media files are in place, run the following command as described in the "Terminal" section. 
 
-    node preprocessing/rebuild.js
-    npm run webpack
+    node run quick-build-offline
 
-The rebuild script will run both ELAN and FLEx preprocessing scripts on every available file. For ELAN files, and also for .flextext files that include time information (such as those exported from ELAN), the script will attempt to find matching audio or video files. Importantly, the rebuild script is also responsible for rebuilding the site index, and the webpack command is responsible for packaging the changes so that they can actually appear on the site. Therefore, we recommend running these two commands after deleting or editing any files.
+The quick-build-offline script will run both ELAN and FLEx preprocessing scripts on every available file. For ELAN files, and also for .flextext files that include time information (such as those exported from ELAN), the script will attempt to find matching audio or video files. Importantly, the rebuild script is also responsible for rebuilding the site index and then packaging the changes so that they can actually appear on the site. Therefore, we recommend running this command after deleting or editing any files. 
 
 After this process, when you open the index.html file with your browser, you will see your ELAN and FLEx files included in the index. You may repeat this process whenever you wish to add additional ELAN, FLEx, or media files. 
 
@@ -37,7 +36,7 @@ After this process, when you open the index.html file with your browser, you wil
 Use the appropriate workflow for the type of data you want to change. 
 
 ## Editing files
-To update files, make the desired changes using ELAN, FLEx, or your favorite audio/video editor, save the result to the corresponding data/elan_files, data/flex_files, or data/media_files directory, and then run the rebuild script and then the webpack command, as described in the "Adding Files" section.
+To update files, make the desired changes using ELAN, FLEx, or your favorite audio/video editor, save the result to the corresponding data/elan_files, data/flex_files, or data/media_files directory, and then do `npm run quick-build-offline`, as described in the "Adding Files" section.
 
 ## Editing metadata
 The website can show metadata for each story, including title, author, description, and other fields; the full list is [here](https://github.com/BrownCLPS/LingView/wiki/Metadata). This data, which is displayed on the story index and on the individual story pages, can be added or changed using the edit.js script. To use this script, first open index.html in your browser, navigate to the story you want to edit, and locate the unique ID associated with that story. This is a 36-character string found at the end of the story URL. For example, if the url is
@@ -56,7 +55,7 @@ To remove an ELAN or FLEx file, first locate its unique ID as described in the "
 
     node preprocessing/delete.js unique_id
 
-where `unique_id` is replaced with the 36-character ID. If the file has associated media, you will be prompted to delete or retain the associated media files. Repeat this process for any other stories you wish to delete. Finally, run the rebuild script and the webpack command as described above so that your changes will appear in the index.
+where `unique_id` is replaced with the 36-character ID. If the file has associated media, you will be prompted to delete or retain the associated media files. Repeat this process for any other stories you wish to delete. Finally, do `npm run quick-build-offline` as described above so that your changes will appear in the index.
 
 To remove a media file from the LingView site while leaving its ELAN file in place, delete the media file from the data/media_files directory and then run the the rebuild script and the webpack command for the changes to appear on the site. 
 
