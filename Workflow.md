@@ -26,7 +26,7 @@ Place any corresponding media files (WAV, MP3, or MP4) into the data/media_files
 ## The rebuild script
 Once the ELAN, FLEx, and media files are in place, run the following command as described in the "Terminal" section. 
 
-    node run quick-build-offline
+    npm run quick-build-offline
 
 The quick-build-offline script will run both ELAN and FLEx preprocessing scripts on every available file. For ELAN files, and also for .flextext files that include time information (such as those exported from ELAN), the script will attempt to find matching audio or video files. Importantly, the rebuild script is also responsible for rebuilding the site index and then packaging the changes so that they can actually appear on the site. Therefore, we recommend running this command after deleting or editing any files. 
 
