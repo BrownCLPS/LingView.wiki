@@ -1,5 +1,7 @@
 This page is a guide to some of the errors you might see in the terminal while using LingView, and what you can do about them. If you got an error, try searching for it on this page! If you're unable to resolve the error after following these steps, contact kalinda.pride@gmail.com for help, and include the error message in your email. 
 
+Terminological note: Nowadays, when you want to rebuild LingView after changing any ELAN/FLEx/media/jsx files, it's recommended to run `npm run quick-build`. That command is a shorthand for `node preprocessing/rebuild.js` followed by `npm run webpack`. If you got an error from `quick-build`, it will be described in this document as coming from either `rebuild.js` or `webpack`. 
+
 ## ERROR: no linked audio or video
 When running `preprocessing/rebuild.js`, you might see output like the following: 
 
