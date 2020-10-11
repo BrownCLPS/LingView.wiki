@@ -1,0 +1,34 @@
+Here is a list of commands that you might find useful while working with LingView. All of these should be run in a terminal, from inside your main LingView directory. 
+
+## Commands defined in `package.json`
+
+Most of the time you only need `npm run quick-build`, but here's a full list.
+
+| Command | Description |
+| --- | --- |
+| npm run quick-build | Run this after every time you make changes. It rebuilds LingView, to incorporate any changes you have made to your ELAN, FLEx, media, and jsx files. |
+| npm run test | This command is useless because we don't currently have tests. |
+| npm run rebuild-db-online | Rebuilds your LingView database, based on your ELAN, FLEx, and media files. You will need to run webpack afterwards. Use this version if some of your media files are on a remote server that your computer does not treat as part of its filesystem. |
+| npm run rebuild-db-offline | Rebuilds your LingView database, based on your ELAN, FLEx, and media files. You will need to run webpack afterwards. Use this version if some of your media files are on a remote server that your computer can address as part of its filesystem. |
+| npm run webpack | Rebuild the bundle.js file based on your jsx files, to update the UI of the website. |
+| npm run webpack-watch | Rebuild the bundle.js file based on your jsx files, to update the UI of the website, then watch for additional changes and rebuild as needed. |
+| npm run bundle | If you want to give someone an offline, read-only copy of your LingView website, run this command, then send them the `bundle` directory. They can open its `index.html` file to view your site. |
+| npm run quick-build-online | Rebuilds LingView, to incorporate any changes you have made to your ELAN, FLEx, media, and jsx files. Use this version of `quick-build` if some of your media files are on a remote server that your computer does not treat as part of its filesystem. |
+| npm run quick-build-offline | Rebuilds LingView, to incorporate any changes you have made to your ELAN, FLEx, media, and jsx files. Use this version of `quick-build` if some of your media files are on a remote server that your computer can address as part of its filesystem. |
+
+## Node commands
+
+Each of these commands runs a script inside the `preprocessing` directory. 
+
+| Command | Description |
+| --- | --- |
+| node preprocessing/rebuild.js | Rebuilds your LingView database, based on your ELAN, FLEx, and media files. You will need to run webpack afterwards. For convenience, most people should use `npm run quick-build`, which will run webpack for you, instead. |
+| node preprocessing/edit.js <unique_id> | Edits the author, title, etc. displayed for documents on your LingView site. Replace <unique_id> with the document ID, which is the last part of its URL in LingView. You will need to run `npm run quick-build` afterwards. |
+| node preprocessing/delete.js <unique_id> | Removes a document from your LingView site. Replace <unique_id> with the document ID, which is the last part of its URL in LingView. You will need to run `npm run quick-build` afterwards. |
+
+## Other essential commands
+
+| Command | Description |
+| --- | --- |
+| cd <directory> | Change directories within the terminal. For example, `cd ~/Desktop/LingView` |
+| npm install | Install all the third-party software required by LingView, as specified in `package.json`. If the software is already installed, make sure it's up-to-date. |
