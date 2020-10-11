@@ -38,6 +38,13 @@ npm ERR!
 npm ERR! Failed at the LingView@1.0.0 webpack script.
 npm ERR! This is probably not a problem with npm. There is likely additional logging output above.
 ```
+
+It may be accompanied by other error messages like:
+```
+ERROR in ./jsx/App/Stories/Story/Display/Sentence.jsx
+Module not found: Error: Can't resolve 'html-es6cape'
+```
+
 This indicates that the installation of LingView on your computer was incomplete or incorrect. 
 
 To fix this, download Node and NPM (if you haven't already), then run `npm install`, following the [setup instructions](https://github.com/BrownCLPS/LingView/wiki/Workflow). 
