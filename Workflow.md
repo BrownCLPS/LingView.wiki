@@ -73,4 +73,4 @@ Most of the JavaScript code that runs on the site is stored in js/bundle.js. Thi
 
 This will update the bundle.js file and modify the site accordingly. 
 
-Most LingView users don't need to change the UI, but if you want to add an About page, change the UI's display language to something other than English, or make other changes to how LingView displays your content, this is how to do it. If you're changing the display language, you should also edit `preprocessing/tier_registry.js` so that the tier names of FLEx files will display in the correct language. 
+Most LingView users don't need to change the UI, but if you want to add an About page, change the UI's display language to something other than English, or make other changes to how LingView displays your content, this is how to do it. If you're changing the display language, you should also edit `preprocessing/flex/tier_registry.js` so that the tier names of FLEx files will display in the correct language. 
