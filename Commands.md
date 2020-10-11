@@ -32,3 +32,9 @@ Each of these commands runs a script inside the `preprocessing` directory.
 | --- | --- |
 | cd <directory> | Change directories within the terminal. For example, `cd ~/Desktop/LingView` |
 | npm install | Install all the third-party software required by LingView, as specified in `package.json`. If the software is already installed, make sure it's up-to-date. |
+
+## Git commands
+
+Git is a complicated tool, and I can't do the commands justice here, but there are many good tutorials. 
+
+You might not need to use git commands at all. If you just want to run LingView locally on your computer and publish it by sending your LingView directory to other people, you never need to use git. If you want to publish via GitHub Pages or you want version control, then you should probably use git. 
