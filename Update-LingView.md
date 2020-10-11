@@ -42,7 +42,7 @@ git checkout -- data
 ```
 3. Resolve any merge conflicts. Look at the diff to make sure there are no unintended changes. 
 4. Run `npm install`. You may skip this step if there are no changes to the `package.json` file. 
-5. Build your LingView website as you normally would (e.g. `node preprocessing/rebuild.js` followed by `npm run webpack`). 
+5. Build your LingView website as you normally would (e.g. `npm run quick-build`). 
 6. Commit your changes. 
 
 # Notification about updates
