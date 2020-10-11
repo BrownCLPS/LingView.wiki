@@ -4,7 +4,7 @@ There are many ways to publish your LingView website to the internet. You can us
 
 In most cases, we recommend **GitHub Pages**, because it's free, reasonably beginner-friendly, and can be set up quickly. Unfortunately, if your LingView site has files larger than 1 MB, such as videos or WAV files that are more than a few seconds long, you will need to host those files separately on your own file server or your institution's servers. Everything you publish on GitHub Pages is available to the public, so you shouldn't use it if your LingView site contains confidential information. 
 
-To share your LingView website with specific people, you can email them a **zipped folder** or share your LingView directory using a service like Dropbox. First, check that LingView is working correctly on your computer by opening your copy of the `index.html` file. Then send your entire LingView directory to the recipient. The recipient can download your LingView directory to their computer, unzip it (if it was zipped), and then open the `index.html` file to view your LingView website. Unlike the other methods described here, the recipient won't see any changes you make to your LingView site unless they download an updated copy of your LingView directory. 
+To share your LingView website with specific people, you can email them a **zipped folder** or share your LingView directory using a service like Dropbox. First, check that LingView is working correctly on your computer by opening your copy of the `index.html` file. Then send your entire LingView directory to the recipient. (Or, if you want to send them a smaller directory and you don't need them to be able to change and rebuild their copy, you can instead run `npm run bundle` and send your `bundle` directory to the recipient.) The recipient can download your LingView directory to their computer, unzip it (if it was zipped), and then open the `index.html` file to view your LingView website. Unlike the other methods described here, the recipient won't see any changes you make to your LingView site unless they download an updated copy of your LingView directory. 
 
 Publishing a website from **your own server** requires more technical expertise, so we don't recommend it unless you are already comfortable with server administration. However, it might be useful for "publishing" a confidential LingView website so that it can be viewed by other computers on your home or office network, without making it available to the public. 
 
@@ -16,11 +16,11 @@ Most large institutions (universities, etc.) have their own servers, with techni
 
 Here's how to publish your LingView website on [GitHub Pages](https://pages.github.com). 
 
-Lingview uses the `webpack` command to pack your annotations and media and its computer code into a functioning website. You need to run this program once for LingView's content to load at all, and again after each time you make changes in order for your changes to show up on your LingView site. You can run webpack manually on your own computer, which is simpler to set up, or you can configure GitHub to automatically run it for you each time.
+Lingview uses the `quick-build` command to pack your annotations and media and its computer code into a functioning website. You need to run this program once for LingView's content to load at all, and again after each time you make changes in order for your changes to show up on your LingView site. You can do this on your own computer, which is simpler to set up, or you can configure GitHub to automatically do it for you.
 
 If you have any files larger than 1 MB, see the end of this section for special instructions. 
 
-## Method #1: Run webpack on your computer
+## Method #1: Run `quick-build` on your computer
 1. Create your own LingView repository on GitHub. You can do this by clicking the "Fork" button in the top right corner of the BrownCLPS/LingView repository. Or, if you already have LingView on your computer, you can create an empty repository on GitHub and then upload the files from your computer. 
 2. If you haven't already, install your LingView repository to your computer (download it, download Node and NPM, and then run `npm install`). 
 3. Edit the `.gitignore` file so that it only contains `node_modules/` and `.idea/`. Delete everything else from this file. 
@@ -81,6 +81,6 @@ We recommend hosting your large files on your **institution's servers**, if poss
 
 Here's a rough sketch of remote file hosting works: 
 - Put the media files on your server or in your Amazon S3 bucket. Make sure each file has its own URL that you can use to view it over the internet. 
-- Tell LingView to look for remote media by setting an environment variable named `MISSING_MEDIA` to `link` (in most cases) or `ignore` (if you've configured your remote file storage to act as part of your computer's file system). 
+- Tell LingView to look for remote media by setting an environment variable named `MISSING_MEDIA` to `link` (in most cases) or `ignore` (if you've configured your remote file storage to act as part of your computer's file system). Or, you can avoid setting the environment variable, and always rebuild using `npm run quick-build-online` (in most cases) or `npm run quick-build-offline` (if you've configured your remote file storage to act as part of your computer's file system).
 - Tell LingView where to find your media by saving your file server URL as an environment variable named `REMOTE_MEDIA_PATH`. 
 - When LingView looks for media files, if it can't find a matching audio or video file in `data/media_files/`, it looks for files with a matching name in your remote media path.
