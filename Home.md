@@ -1,4 +1,4 @@
-Welcome to the LingView wiki! Here you can find how-to guides, troubleshooting help, and other goodies. It's still under construction, but more content is coming soon. 
+Welcome to the LingView wiki! Here you can find how-to guides, troubleshooting help, and other goodies. 
 
 # Table of Contents
 ## How do I...
