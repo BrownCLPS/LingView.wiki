@@ -1,6 +1,6 @@
 So you're interested in contributing to LingView? Welcome! Please reach out to Scott (scott_anderbois@brown.edu) and/or Kalinda (kalinda.pride@gmail.com) so we can talk with you and give you a tour. In the interim, here's a wall of text that might be helpful, especially if you're interested in the computer programming side of things. 
 
-For background reading, I'd recommend skimming our academic paper (http://hdl.handle.net/10125/24916), and optionally the help articles on the wiki (https://github.com/BrownCLPS/LingView/wiki). You may also want to refer to the "Ultimate Guide", a usage manual for internal collaborators that covers more specifics of our setup. It's thorough and, dare I say it, entertaining. Ask Kalinda (kalinda.pride@gmail.com) or another project member for an updated copy. 
+For background reading, I'd recommend skimming our academic paper (http://hdl.handle.net/10125/24916), and optionally the help articles on the wiki (https://github.com/BrownCLPS/LingView/wiki). You may also want to refer to the "Ultimate Guide", a usage manual for internal collaborators that covers more specifics of our setup. Ask Kalinda (kalinda.pride@gmail.com) or another project member for an updated copy. 
 
 The way the project is structured, we have a main GitHub repo at https://github.com/BrownCLPS/LingView, with a corresponding website at https://brownclps.github.io/LingView. This repo is what people should start from if they want to use LingView for their own corpus, and it's where new features and bug fixes are added.
 
