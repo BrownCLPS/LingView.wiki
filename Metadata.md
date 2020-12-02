@@ -28,3 +28,10 @@ If you input these pieces of information into FLEx, they will be automatically d
 Metadata can be added or changed using the `edit.js` script. To use this script, first open `index.html` in your browser, navigate to the story you want to edit, and locate the unique ID associated with that story. This is a 36-character string found at the end of the story URL. For example, for URL `https://brownclps.github.io/LingView/#/story/97b8ab3b-d2a5-428a-aa68-0aa304ba1c44`, the ID is `97b8ab3b-d2a5-428a-aa68-0aa304ba1c44`.
 
 With this unique ID copied to your clipboard, return to your terminal and type the following command: `node preprocessing/edit.js unique_id` where `unique_id` is replaced with the 36-character ID. This script shows a multiple-choice question, allowing you to choose what category you want to edit, for example `title`, `description`, `genre`, etc. It will ask you to confirm the changes. After editing the file, run `npm run quick-build` so that the changes will appear on the LingView site.
+
+# Media files
+LingView uses a mix of strategies to know which media files to display for each ELAN or FLEx file. Here's what LingView does each time you rebuild it:
+1. Try to use the same media file(s) as the last time LingView was rebuilt. If you run the edit.js script, there's an option to change what media files are used in this step. If that doesn't work, keep looking...
+2. Try to use the media file name(s) that are referenced by the ELAN or FLEx file. If a media file is referenced, but LingView can't find it in the `data/media_files` directory, keep looking... 
+3. Look for media file(s) with the same filename as the ELAN or FLEx file. For example, if the ELAN file is named `Kuke_chiste.eaf`, look in `data/media_files` for a file named `Kuke_chiste.mp3`. LingView usually tries multiple variants of the filename. For example, if LingView is looking for a video file, and the ELAN file is named `Kuke_chiste.new.eaf`, LingView will try `Kuke_chiste.new.mp3`, `Kuke_chiste.new.wav`, `Kuke_chiste.mp3`, and `Kuke_chiste.wav`. 
+4. Give up. Print a message saying that LingView failed to find the media files for this text. 
