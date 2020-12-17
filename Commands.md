@@ -24,14 +24,14 @@ Each of these commands runs a script inside the `preprocessing` directory.
 | --- | --- |
 | node preprocessing/rebuild.js | Rebuilds your LingView database, based on your ELAN, FLEx, and media files. You will need to run webpack afterwards. For convenience, most people should use `npm run quick-build`, which will run webpack for you, instead. |
 | node preprocessing/edit.js <unique_id> | Edits the author, title, etc. displayed for documents on your LingView site. Replace <unique_id> with the document ID, which is the last part of its URL in LingView. You will need to run `npm run quick-build` afterwards. |
-| node preprocessing/delete.js <unique_id> | Removes a document from your LingView site. Replace <unique_id> with the document ID, which is the last part of its URL in LingView. You will need to run `npm run quick-build` afterwards. |
+| ~node preprocessing/delete.js <unique_id>~ | ~Removes a document from your LingView site. Replace <unique_id> with the document ID, which is the last part of its URL in LingView. You will need to run `npm run quick-build` afterwards.~ Update: The delete.js command no longer exists; rebuild.js is now sufficient when deleting files. |
 
 ## Other essential commands
 
 | Command | Description |
 | --- | --- |
 | cd <directory> | Change directories within the terminal. For example, `cd ~/Desktop/LingView` |
-| npm install | Install all the third-party software required by LingView, as specified in `package.json`. If the software is already installed, make sure it's up-to-date. |
+| npm install | Install all the third-party software required by LingView, as specified in `package.json`. If the software is already installed, make sure it's up-to-date. Try this command if you're getting mystery errors on the command line. |
 
 ## Git commands
 
