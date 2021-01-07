@@ -38,10 +38,11 @@ An alternative way of using the edit.js script without cloning the repo or insta
 * On the log screen that shows up after you click on “edit-data”, wait until the “Setup Debug Session” step runs. When it’s this step, wait for a minute or so, and then you should see a URL listed after the line “To connect to this session copy-n-paste the following into a terminal”
 * Copy the ssh command that is listed here. It should look like ```ssh <long string>@<some string>.tmate.io``` Open the terminal on your laptop, and paste the command in the terminal. Hit enter. This should create a ssh connection to the Github action that is currently running. If the terminal asks if you want to trust this connection, type “yes” or “y”. 
 * On your terminal, you will see an intro page to ```tmate```. Click Ctrl-C to quit the intro page, and you should see a terminal that is similar to a regular linux terminal. If you type the command `ls`, you should see all the folders and files for the repo you are currently running the Github action in. 
-* You can run the ```edit.js``` script as described in the previous section, using a story’s unique ID to edit its metadata. Then, you’d need to run the ```rebuild.js``` script to update the ```index.json``` file within ```data``` folder. 
+* You can run the ```edit.js``` script as described in the previous section, using a story’s unique ID to edit its metadata.
 * Note: the ssh connection has a default timeout of 15 minutes. If you think you need more time, you can run ```touch /tmp/keepalive``` after connecting to keep the ssh connection alive for longer. 
 * After you have edited the metadata files, run the usual Github commands to commit and push the changes to the master branch of your repo. You might have to use ```git config --global``` to set up your Github email and username before committing. 
-* Finally, return to the Github Action workflow, which should still be running at this point. Cancel this workflow, which will terminate the ssh connection. You should be able to see the metadata edits in the repo now. 
+* Return to the Github Action workflow, which should still be running at this point. Cancel this workflow, which will terminate the ssh connection. You should be able to see the metadata edits in the repo now. 
+* Trigger the Build & Deploy action to make sure that the changes made to the metadata are reflected on the website. 
 
 
 # Media files
