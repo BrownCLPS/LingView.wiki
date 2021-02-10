@@ -77,7 +77,13 @@ If necessary, you can further reduce file size by splitting your FLEx or ELAN fi
 ### Hosting Large Files
 _**Caveat:** Each of these file storage methods for LingView may require changes to LingView before it can work. We've only tested LingView with our own institutional servers, not with other methods of file hosting. We hope to improve LingView's compatibility with other file hosting options in the future._
 
-We recommend hosting your large files on your **institution's servers**, if possible. A paid, cloud-based file server such as **Amazon S3**, **Linode Object Storage**, or **Digital Ocean Spaces** would also work well (typical cost is $5-$10/month). Unfortunately, Google Drive has overall and per-file [rate limits](https://stackoverflow.com/questions/10311969/what-is-the-limit-on-google-drive-api-usage) that make it unsuitable for all but the lowest-traffic LingView websites. LingView isn't currently compatible with videos hosted on YouTube, but we hope to add this feature in the future. 
+#### Hosting videos on YouTube
+LingView currently supports videos hosted from YouTube. To use this feature, you would need to upload a text's video to YouTube and then create a file with ```.youtube``` extension inside ```media_files``` folder. This ```.youtube``` file should contain only 1 line that is the URL to this YouTube video. Ideally, the URL is in the format ```http://``` or ```https://www.youtube.com/watch?v=<YouTube video ID>```. After you provide this file, you can run the ```rebuild.js``` script, and LingView will use the provided URL and display a YouTube video frame on this story's page. 
+
+This feature is currently under development, so please reach out if you encounter other issues. 
+
+#### Hosting videos on other servers
+Alternatively, we recommend hosting your large files on your **institution's servers**, if possible. A paid, cloud-based file server such as **Amazon S3**, **Linode Object Storage**, or **Digital Ocean Spaces** would also work well (typical cost is $5-$10/month). Unfortunately, Google Drive has overall and per-file [rate limits](https://stackoverflow.com/questions/10311969/what-is-the-limit-on-google-drive-api-usage) that make it unsuitable for all but the lowest-traffic LingView websites. LingView isn't currently compatible with videos hosted on YouTube, but we hope to add this feature in the future. 
 
 Here's a rough sketch of how remote file hosting works: 
 - Put the media files on your server. Make sure each file has its own URL that you can use to view it over the internet. 
