@@ -1,4 +1,7 @@
 This page, adapted from section 4 of our openly-accessible [paper](http://hdl.handle.net/10125/24916), describes the workflow for building and maintaining a collection of texts in LingView. 
+
+We now recommend [publishing with GitHub](https://github.com/BrownCLPS/LingView/wiki/Publishing#using-github-pages) **instead** of the instructions below, unless you will use LingView with private or confidential data. By using GitHub, you can easily publish your LingView website on the internet, as well as get the best use out of other features that were added after our paper was published. 
+
 # Installing the Software
 ## Download LingView
 To use the software, begin by downloading the repository stored at https://github.com/BrownCLPS/LingView.git and extracting the zip file. You may place the extracted file anywhere on your computer, but to follow along with these instructions, we recommend extracting to your Desktop and renaming the extracted directory from "LingView-master" to simply "LingView". Open the extracted directory in File Explorer (on Windows) or Finder (on Mac). At this point, you will be able to view sample files by opening the index.html file with your browser. LingView comes with two sample files, named "Intro" and "Singo a'i." The former was exported from ELAN and has associated audio/video, while the latter was exported from FLEx and does not have any attached media. 
