@@ -18,21 +18,29 @@ Here's how to publish your LingView website on [GitHub Pages](https://pages.gith
 2. In your new LingView repository, go to the "Settings" tab, then click "Pages" in the left sidebar. Under "Source", select the "gh-pages" branch, then click "Save". 
 3. After a minute, you'll see a green banner in the "Pages" settings that says: "Your site is published at https://yourgithubusername.github.io/LingView/". Click that link to view your LingView website! But we're not done yet...
 4. In your LingView respository, go to the "Actions" tab, then click the green button to enable workflows. 
-5. Optional: Consider cloning (downloading) your LingView repository to your computer, and drafting all your changes there. See below. 
+5. Optional: Consider cloning (downloading) your LingView repository to your computer, and drafting all your changes there. See below. If you skip this now, you can still decide to do it later. 
 6. Make LingView your own! Add your own ELAN, FLEx, audio, and/or video files to replace the sample files in the `data` directory. You might also want to: add descriptive metadata for your ELAN and FLEx files; add content to the About and Glossary pages, or else remove these pages; change the website title and color scheme; or change which languages your website's visitors can use to navigate the page. Any changes you make to the master branch in your repository will show up on your website after a minute or so. 
 
 ## Local workflow
-Consider cloning (downloading) your LingView repository to your computer, and drafting all your changes there. This is less user-friendly than making all your changes directly on GitHub, but it will let you review your changes before publishing them, and also it lets you use Git version control more fully, if you're into that. 
+Consider cloning (downloading) your LingView repository to your computer, and drafting your changes there. This is less user-friendly than making all your changes directly on GitHub, but it will let you review your changes before publishing them, and also it lets you use Git version control more fully, if you're into that. 
 
 Start by going to the "Code" tab in your LingView repository, then click the green "Code" button and choose "Open with GitHub Desktop". (If you don't want to install GitHub Desktop, you can use GitHub CLI instead, but I find the Desktop software is friendlier and easier to use.) When prompted, select "for my own purposes". Then follow the old [Workflow](https://github.com/BrownCLPS/LingView/wiki/Workflow) instructions, starting from where it says "Download Node.js and NPM Packages". 
 
 When you're happy with your local changes and you want to publish them, commit and push your changes to the master branch of your LingView repository. After a minute or so, your LingView website will show your changes. 
 
 ## Large Files
-If you have files larger than 1 MB, GitHub won't let you add them directly. GitHub suggests its [Large File Storage](https://git-lfs.github.com/) tool when you try to upload large files, but unfortunately that tool [doesn't work](https://github.com/git-lfs/git-lfs/issues/2725) with GitHub Pages. You need to either reduce the size of your files, put your large files on YouTube, or host them on a file server. 
+If you have files larger than 1 MB, GitHub won't let you add them directly. GitHub suggests its [Large File Storage](https://git-lfs.github.com/) tool when you try to upload large files, but unfortunately that tool [doesn't work](https://github.com/git-lfs/git-lfs/issues/2725) with GitHub Pages. You need to either reduce the size of your files, put your large files on YouTube, or store them on a file server.
 
-### Hosting videos on YouTube
-LingView currently supports videos hosted from YouTube. To use this feature, you would need to upload a text's video to YouTube and then create a file with ```.youtube``` extension inside ```media_files``` folder. This ```.youtube``` file should contain only 1 line that is the URL to this YouTube video. Ideally, the URL is in the format ```http://``` or ```https://www.youtube.com/watch?v=<YouTube video ID>```. After you provide this file, you can run the ```rebuild.js``` script, and LingView will use the provided URL and display a YouTube video frame on this story's page. A YouTube video will be synced with the timestamps of the text on the story's page, just like videos hosted in other ways. 
+### Storing LingView videos on YouTube
+If all of your large files are videos, we recommend hosting them on YouTube. To do this, upload the video to YouTube and then create a file with ```.youtube``` extension inside the ```media_files``` folder. This ```.youtube``` file should contain only 1 line that is the URL to this YouTube video. Ideally, the URL is in the format ```http://``` or ```https://www.youtube.com/watch?v=<YouTube video ID>```. LingView will use the provided URL and display a YouTube video frame on the corresponding ELAN or FLEx document's page. The YouTube video will be synced with the timestamps of the text on the document's page, just like videos hosted in other ways. 
+
+### Using a file server
+If YouTube doesn't meet your needs, we recommend hosting your large files on your **institution's servers**, if possible. A paid, cloud-based file server such as **Amazon S3**, **Linode Object Storage**, or **Digital Ocean Spaces** would also work well (typical cost is $5-$10/month). Unfortunately, Google Drive has overall and per-file [rate limits](https://stackoverflow.com/questions/10311969/what-is-the-limit-on-google-drive-api-usage) that make it unsuitable for LingView websites. 
+
+1. Put the media files on your server. Make sure each file has its own URL that you can use to view it over the internet. 
+2. Tell LingView to look for remote media by setting an environment variable named `MISSING_MEDIA` to `link` (in most cases) or `ignore` (if you've configured your remote file storage to act as part of your computer's file system). Or, you can avoid setting the environment variable, and always rebuild using `npm run quick-build-online` (in most cases) or `npm run quick-build-offline` (if you've configured your remote file storage to act as part of your computer's file system).
+3. Tell LingView where to find your media by saving your file server URL as an environment variable named `REMOTE_MEDIA_PATH`. If you use GitHub Actions to build your LingView site, make sure to [save this environment variable on GitHub](https://docs.github.com/en/free-pro-team@latest/actions/reference/environment-variables), not only your local machine. 
+4. When LingView looks for media files, if it can't find a matching audio or video file in `data/media_files/`, it looks for files with a matching name in your remote media path.
 
 ### Reducing File Size
 You can reduce the size of your audio and video files by changing their file format, decreasing their quality, and/or using shorter-duration files. 
@@ -53,18 +61,9 @@ Quality: .wav files are usually recorded at "CD quality," which gives good detai
 | **.mp4** | **240p** video, encoded with [H.264](https://en.wikipedia.org/wiki/Advanced_Video_Coding) in ffmpeg or Handbrake | **24 MB** |
 | **.mp4** | **minimum quality** talking head video (may require an encoding that's not available to the public) | **960 kB** |
 
-Sources: 
+Sources for table: 
 - [Colin Crawley, "Audio File Size Calculator"](https://www.colincrawley.com/audio-file-size-calculator/)
 - [Ursula Hoffman, "Audio -- basic technical information"](https://www.lehman.edu/faculty/hoffmann/itc/techteach/audio/audiotechinfo.html)
 - [Wikipedia "Bit Rate"](https://en.wikipedia.org/wiki/Bit_rate)
 
 If necessary, you can further reduce file size by splitting your FLEx or ELAN file into shorter clips, each with its own audio and/or video. You can do this manually (which might be quite cumbersome!), or you may be able to use a [clip media script](https://archive.mpi.nl/forums/t/split-elan-file-including-audio/2434). LingView treats each FLEx and ELAN file as a completely separate document, so there's no built-in support for viewing the clips one after another. To increase the ease of viewing your LingView site, consider [updating each clip's description](https://github.com/BrownCLPS/LingView/wiki/Metadata#from-the-editjs-script) to link to the previous and next clips. 
-
-### Using a file server
-Alternatively, we recommend hosting your large files on your **institution's servers**, if possible. A paid, cloud-based file server such as **Amazon S3**, **Linode Object Storage**, or **Digital Ocean Spaces** would also work well (typical cost is $5-$10/month). Unfortunately, Google Drive has overall and per-file [rate limits](https://stackoverflow.com/questions/10311969/what-is-the-limit-on-google-drive-api-usage) that make it unsuitable for all but the lowest-traffic LingView websites. 
-
-Here's a rough sketch of how remote file hosting works: 
-- Put the media files on your server. Make sure each file has its own URL that you can use to view it over the internet. 
-- Tell LingView to look for remote media by setting an environment variable named `MISSING_MEDIA` to `link` (in most cases) or `ignore` (if you've configured your remote file storage to act as part of your computer's file system). Or, you can avoid setting the environment variable, and always rebuild using `npm run quick-build-online` (in most cases) or `npm run quick-build-offline` (if you've configured your remote file storage to act as part of your computer's file system).
-- Tell LingView where to find your media by saving your file server URL as an environment variable named `REMOTE_MEDIA_PATH`. If you use GitHub Actions to build your LingView site, make sure to [save this environment variable on GitHub](https://docs.github.com/en/free-pro-team@latest/actions/reference/environment-variables), not only your local machine. 
-- When LingView looks for media files, if it can't find a matching audio or video file in `data/media_files/`, it looks for files with a matching name in your remote media path.
