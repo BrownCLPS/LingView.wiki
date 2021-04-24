@@ -4,7 +4,7 @@ Welcome to the LingView wiki! Here you can find how-to guides, troubleshooting h
 ## How do I...
 - [Install and use LingView on my computer](https://github.com/BrownCLPS/LingView/wiki/Workflow)
 - [Add a document's metadata (speakers, date, etc.) for display in LingView](https://github.com/BrownCLPS/LingView/wiki/Metadata)
-- [Add content to the About and Glossary pages, or else remove them](https://github.com/BrownCLPS/LingView/wiki/Custom-navigation#how-to-add-content-to-a-page)
+- [Add or remove the About or Glossary page](https://github.com/BrownCLPS/LingView/wiki/Custom-navigation#how-to-add-content-to-a-page)
 - [Publish my LingView website online using GitHub Pages](https://github.com/BrownCLPS/LingView/wiki/Publishing#using-github-pages)
 - [Change my LingView website's title, logo, or color scheme](https://github.com/BrownCLPS/LingView/wiki/Custom-navigation#how-to-change-the-website-title-and-logo)
 - [Translate my LingView website to a different language](https://github.com/BrownCLPS/LingView/wiki/Custom-navigation#how-to-change-what-languages-can-be-used-for-navigation)
