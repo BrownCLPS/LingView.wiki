@@ -3,7 +3,11 @@ This page describes how to customize the parts of LingView that allow visitors t
 After making most of the changes described below, you'll need to rebuild your LingView site before they take effect. You can rebuild by running the `npm run quick-build` command in your terminal from within your LingView directory. If your LingView site is on GitHub and you're using GitHub actions, your site will automatically be rebuilt when you make changes; just wait a minute or two for the rebuild to complete. 
 
 ## How to change what languages can be used for navigation
-Edit the jsx/App/locale/LocaleConstants.jsx file. If you don't want to translate a particular piece of text into one of your desired languages, you can omit it. In this case, LingView will "fall back" to one of the remaining languages when a user asks to view the page in the missing language. 
+Visitors to any LingView site can choose their language using the dropdown menu at the bottom right of the page. This setting affects most of the text on the site, including the tabs in the top navigation bar, but it doesn't affect individual ELAN or FLEx documents. 
+
+To change what languages are available, or to edit any translated piece of text, edit the jsx/App/locale/LocaleConstants.jsx file. 
+
+If you don't want to translate a particular piece of text, you can omit it for some of the languages. In this case, LingView will "fall back" to one of the remaining languages when a user asks to view the page in the missing language. 
 
 ## How to add content to a page
 Go to jsx/App. Inside here, there's a file for each of the customizable pages (AboutPage.jsx, GlossaryPage.jsx, LandingPage.jsx, Search.jsx), along with a few other files that you should ignore for now. Open up the file for the page you want to change. 
