@@ -6,7 +6,7 @@ Most of the time you only need `npm run quick-build`, but here's a full list.
 
 | Command | Description |
 | --- | --- |
-| npm run quick-build | Run this after every time you make changes. It rebuilds LingView, to incorporate any changes you have made to your ELAN, FLEx, media, and jsx files. |
+| npm run quick-build | Run this after every time you make changes. It rebuilds LingView, to incorporate any changes you have made to your ELAN, FLEx, media, and jsx files. If you're using GitHub Pages with Actions enabled, GitHub will run it for you when you change the master branch. |
 | npm run test | This command is useless because we don't currently have tests. |
 | npm run rebuild-db-online | Rebuilds your LingView database, based on your ELAN, FLEx, and media files. You will need to run webpack afterwards. Use this version if some of your media files are on a remote server that your computer does not treat as part of its filesystem. |
 | npm run rebuild-db-offline | Rebuilds your LingView database, based on your ELAN, FLEx, and media files. You will need to run webpack afterwards. Use this version if some of your media files are on a remote server that your computer can address as part of its filesystem. |
