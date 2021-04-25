@@ -1,6 +1,6 @@
 This page describes how to customize the parts of LingView that allow visitors to navigate your website. 
 
-After making most of the changes described below, you'll need to rebuild your LingView site before they take effect. You can rebuild by running the `npm run quick-build` command in your terminal from within your LingView directory. If your LingView site is on GitHub and you're using GitHub actions, your site will automatically be rebuilt when you make changes; just wait a minute or two for the rebuild to complete. 
+After changing any of the `.jsx` files described below, you'll need to rebuild your LingView site before they take effect. You can rebuild by running the `npm run quick-build` command in your terminal from within your LingView directory. If your LingView site is on GitHub and you're using GitHub Actions, your site will automatically be rebuilt when you make changes; just wait a minute or two for the rebuild to complete. 
 
 ## How to change what languages can be used for navigation
 Visitors to any LingView site can choose their language using the dropdown menu at the bottom right of the page. This setting affects most of the text on the site, including the tabs in the top navigation bar, but it doesn't affect individual ELAN or FLEx documents. 
