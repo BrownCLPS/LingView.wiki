@@ -11,7 +11,7 @@ If you do not have Node.js installed, you will need it to run the pre-processing
 
     npm install
 
-This will read the required packages from the package.json file and install them for you. It is preferable to use NPM version 4.6.x for this process.
+This will read the required packages from the package.json file and install them for you. 
 
 Then run
 
