@@ -25,3 +25,4 @@ Here's a list of what changed for LingView, going from now (April 2021) back thr
 - Windows powershell users rejoice! A couple of the "npm run" commands for buiding LingView only worked on Mac, but now they work on Windows too. 
 - If you build a compact offline copy of your LingView site, the audio and video works instead of being missing. 
 - If you delete a FLEx or ELAN file and then rebuild LingView, that file goes away. It doesn't haunt your LingView index like a vengeful ghost until you remember to run the delete script. 
+- (May 2023) LingView now uses Node 16.x instead of the much older Node 12.x, which GitHub is ending support for. 
