@@ -138,4 +138,4 @@ There is no error message for this. If this problem affects you, you'll notice s
 
 LingView relies on the unique 36-character ID that ELAN or FLEx assigns to each file, such as 97b8ab3b-d2a5-428a-aa68-0aa304ba1c44, and it assumes the ID should be different for each file. When two ELAN or FLEx files have the same ID, only one of them can be included in the site. 
 
-View the ID by opening the .eaf file directly on GitHub and checking the "URN" property near the beginning. Then, edit the URN value by replacing some of the 0-9 and a-f characters with other ones, and build your site again. The edited file will now be included in the site.
+View the ID by opening the .eaf file directly on GitHub and checking the "URN" property near the beginning. Then, edit the URN value by replacing some of the 0-9 and a-f characters with other ones, and run `npm quick-build` again. The edited file will now be included in the site.
