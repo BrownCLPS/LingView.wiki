@@ -132,3 +132,10 @@ If all else fails ("deep clean" method):
 5. When the error comes back, stop and examine the file you just added. If it's an ELAN file: Open it in ELAN. If you can successfully open, view, and edit it, then your file is fine and this is a bug in LingView; otherwise, your file got corrupted somehow and you will need to re-create or fix it. If it's a FLEx file: re-export it from FLEx, making sure to choose the "Verifiable Generic XML" format or the "FLEXTEXT" format. If this doesn't resolve the error, your file is fine and this is a bug in LingView. 
 6. If you uncovered a LingView bug in the previous step, please email kalinda.pride@gmail.com to report it. Include the error message and, if possible, the file that caused the error. 
 7. After resolving the error, you'll need to delete the sample files `103.xml`, `20170804_kuke_chiste_FACQ.eaf`, `20170804_kuke_chiste_FACQ.mp3`, and `20170804_kuke_chiste_FACQ.mp3`, then run `preprocessing/rebuild.js` again. You'll also need to re-add any metadata (date, genre, etc.) that you previously added through LingView. 
+
+## No error, but files are missing
+There is no error message for this. If this problem affects you, you'll notice some the FLEx or ELAN files from your `data` directory are omitted from the `Index of Texts` page of your site, even after running `npm quick-build`. 
+
+LingView relies on the unique 36-character ID that ELAN or FLEx assigns to each file, such as 97b8ab3b-d2a5-428a-aa68-0aa304ba1c44, and it assumes the ID should be different for each file. When two ELAN or FLEx files have the same ID, only one of them can be included in the site. 
+
+View the ID by opening the .eaf file directly on GitHub and checking the "URN" property near the beginning. Then, edit the URN value by replacing some of the 0-9 and a-f characters with other ones, and build your site again. The edited file will now be included in the site.
